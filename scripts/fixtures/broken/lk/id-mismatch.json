@@ -1,0 +1,137 @@
+{
+  "id": "something-else",
+  "country": "lk",
+  "category": "delivery",
+  "channel": "sms",
+  "isScam": true,
+  "sources": [
+    {
+      "url": "https://news.example/report",
+      "title": "Test source",
+      "publisher": "Example News",
+      "date": "2026-01-01"
+    }
+  ],
+  "title": {
+    "en": "Test scam",
+    "si": "පරීක්ෂණ වංචාව"
+  },
+  "summary": {
+    "en": "A test.",
+    "si": "පරීක්ෂණයක්."
+  },
+  "sender": {
+    "en": "TestCo",
+    "si": "TestCo"
+  },
+  "start": "s1",
+  "steps": [
+    {
+      "id": "s1",
+      "messages": [
+        {
+          "text": {
+            "en": "Pay now at testco.example",
+            "si": "testco.example හි දැන් ගෙවන්න"
+          },
+          "clues": [
+            "urgent"
+          ]
+        }
+      ],
+      "replies": [
+        {
+          "text": {
+            "en": "Ignore",
+            "si": "නොසලකා හරින්න"
+          },
+          "ending": "safe"
+        },
+        {
+          "text": {
+            "en": "Ask more",
+            "si": "තව අහන්න"
+          },
+          "next": "s2"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "messages": [
+        {
+          "text": {
+            "en": "Send your card number",
+            "si": "ඔබේ කාඩ් අංකය එවන්න"
+          }
+        }
+      ],
+      "replies": [
+        {
+          "text": {
+            "en": "Stop",
+            "si": "නවත්වන්න"
+          },
+          "ending": "risky"
+        },
+        {
+          "text": {
+            "en": "Send it",
+            "si": "යවන්න"
+          },
+          "ending": "scammed"
+        }
+      ]
+    }
+  ],
+  "redFlags": {
+    "urgent": {
+      "title": {
+        "en": "Urgency",
+        "si": "හදිසිය"
+      },
+      "explanation": {
+        "en": "Pressure.",
+        "si": "පීඩනය."
+      }
+    }
+  },
+  "endings": {
+    "safe": {
+      "title": {
+        "en": "Safe",
+        "si": "ආරක්ෂිතයි"
+      },
+      "text": {
+        "en": "Well done.",
+        "si": "හොඳයි."
+      }
+    },
+    "risky": {
+      "title": {
+        "en": "Close call",
+        "si": "ළඟින් ගියා"
+      },
+      "text": {
+        "en": "Careful.",
+        "si": "පරිස්සමින්."
+      }
+    },
+    "scammed": {
+      "title": {
+        "en": "Scammed",
+        "si": "රැවටුණා"
+      },
+      "text": {
+        "en": "Oh no.",
+        "si": "අයියෝ."
+      }
+    }
+  },
+  "ifItHappened": [
+    {
+      "en": "Call your bank.",
+      "si": "ඔබේ බැංකුවට කතා කරන්න."
+    }
+  ]
+}
