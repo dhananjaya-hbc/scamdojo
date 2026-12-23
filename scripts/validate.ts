@@ -5,7 +5,7 @@
  * names start with "_" (like _template.json) are skipped.
  * Exits with code 1 if any file has a problem.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { validateCollection, validateScam, type Issue } from '../src/engine/validate';
 
@@ -55,6 +55,11 @@ export function validateDirectory(root: string): FileReport[] {
 
 function main() {
   const root = resolve(process.argv[2] ?? 'scams');
+  if (!existsSync(root) || !statSync(root).isDirectory()) {
+    console.error(`Folder not found: ${relative(process.cwd(), root) || root}`);
+    process.exitCode = 1;
+    return;
+  }
   const reports = validateDirectory(root);
   let problems = 0;
 

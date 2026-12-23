@@ -44,6 +44,17 @@ describe('npm run validate CLI', () => {
     }
   };
 
+  it('exits 1 with a clear message when the folder does not exist', () => {
+    let stderr = '';
+    try {
+      execFileSync('npx', ['tsx', 'scripts/validate.ts', join(fixtures, 'missing')], { encoding: 'utf8', stdio: 'pipe' });
+    } catch (err) {
+      stderr = (err as { stderr: string }).stderr;
+      expect((err as { status: number }).status).toBe(1);
+    }
+    expect(stderr).toContain('Folder not found');
+  }, 30_000);
+
   it('exits 0 for valid files and 1 for broken files', () => {
     expect(run(join(fixtures, 'valid'))).toBe(0);
     expect(run(join(fixtures, 'broken'))).toBe(1);
