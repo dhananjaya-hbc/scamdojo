@@ -10,10 +10,10 @@
     "en": "Your bank texts you about a payment on your card.",
     "si": "ඔබේ කාඩ්පතේ ගෙවීමක් ගැන බැංකුව කෙටි පණිවිඩයක් එවනවා."
   },
-  "sender": { "en": "RANWALA-BNK", "si": "RANWALA-BNK" },
+  "sender": { "en": "KITHUL-BNK", "si": "KITHUL-BNK" },
   "context": {
-    "en": "A minute ago you paid for groceries at Green Basket Supermarket with your Ranwala Bank debit card.",
-    "si": "මිනිත්තුවකට කලින් ඔබ Ranwala Bank ඩෙබිට් කාඩ්පතෙන් Green Basket සුපිරි වෙළඳසැලේ බඩු සඳහා ගෙව්වා."
+    "en": "A minute ago you paid for groceries at Green Basket Supermarket with your Kithul Bank debit card.",
+    "si": "මිනිත්තුවකට කලින් ඔබ Kithul Bank ඩෙබිට් කාඩ්පතෙන් Green Basket සුපිරි වෙළඳසැලේ බඩු සඳහා ගෙව්වා."
   },
   "start": "alert",
   "steps": [
@@ -22,8 +22,8 @@
       "messages": [
         {
           "text": {
-            "en": "Ranwala Bank: Rs. 3,250.00 spent at GREEN BASKET SUPERMARKET with card ending 48XX. If this was not you, call the number on the back of your card.",
-            "si": "Ranwala Bank: 48XX න් අවසන් වන කාඩ්පතෙන් GREEN BASKET SUPERMARKET හි රු. 3,250.00ක් වියදම් කර ඇත. මෙය ඔබ නොවේ නම්, ඔබේ කාඩ්පතේ පිටුපස ඇති අංකයට අමතන්න."
+            "en": "Kithul Bank: Rs. 3,250.00 spent at GREEN BASKET SUPERMARKET with card ending 48XX. If this was not you, call the number on the back of your card.",
+            "si": "Kithul Bank: 48XX න් අවසන් වන කාඩ්පතෙන් GREEN BASKET SUPERMARKET හි රු. 3,250.00ක් වියදම් කර ඇත. මෙය ඔබ නොවේ නම්, ඔබේ කාඩ්පතේ පිටුපස ඇති අංකයට අමතන්න."
           },
           "clues": ["matchesPurchase", "nothingAsked", "ownNumber"]
         }
@@ -52,8 +52,8 @@
       "messages": [
         {
           "text": {
-            "en": "[You call the number on your card] Ranwala Bank: Yes, that payment of Rs. 3,250 at Green Basket is on your card. Is there anything else? We will never ask for your PIN or OTP.",
-            "si": "[ඔබ කාඩ්පතේ ඇති අංකයට කතා කරනවා] Ranwala Bank: ඔව්, Green Basket හි රු. 3,250 ගෙවීම ඔබේ කාඩ්පතේ තියෙනවා. තව මොනවා හරි ඕනෙද? අපි කවදාවත් ඔබේ PIN හෝ OTP අංකය ඉල්ලන්නේ නැහැ."
+            "en": "[You call the number on your card] Kithul Bank: Yes, that payment of Rs. 3,250 at Green Basket is on your card. Is there anything else? We will never ask for your PIN or OTP.",
+            "si": "[ඔබ කාඩ්පතේ ඇති අංකයට කතා කරනවා] Kithul Bank: ඔව්, Green Basket හි රු. 3,250 ගෙවීම ඔබේ කාඩ්පතේ තියෙනවා. තව මොනවා හරි ඕනෙද? අපි කවදාවත් ඔබේ PIN හෝ OTP අංකය ඉල්ලන්නේ නැහැ."
           },
           "clues": ["youCalled"]
         }

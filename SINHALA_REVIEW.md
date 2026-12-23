@@ -79,8 +79,8 @@ File: `scams/lk/lk-bank-otp-call.json`
 | `title` | A call from "your bank" | "ඔබේ බැංකුවෙන්" ඇමතුමක් |
 | `summary` | A caller says there is a problem with your bank account. | ඔබේ බැංකු ගිණුමේ ගැටලුවක් ඇති බව අමතන්නෙක් කියනවා. |
 | `sender` | Unknown number | නොදන්නා අංකයක් |
-| `context` | You have an account and a debit card with Ranwala Bank. | ඔබට Ranwala Bank හි ගිණුමක් සහ ඩෙබිට් කාඩ්පතක් තියෙනවා. |
-| `steps.intro.messages[0].text` | Good afternoon. I'm calling from Ranwala Bank head office, card security unit. Your account has been marked inactive and will be suspended today unless we update your details now. | සුබ දහවලක්. මම Ranwala Bank ප්‍රධාන කාර්යාලයේ කාඩ්පත් ආරක්ෂණ ඒකකයෙන් කතා කරන්නේ. ඔබේ ගිණුම අක්‍රිය ලෙස සලකුණු වී ඇති අතර, අපි දැන්ම ඔබේ විස්තර යාවත්කාලීන නොකළොත් අද එය අත්හිටුවනු ලැබේ. |
+| `context` | You have an account and a debit card with Kithul Bank. | ඔබට Kithul Bank හි ගිණුමක් සහ ඩෙබිට් කාඩ්පතක් තියෙනවා. |
+| `steps.intro.messages[0].text` | Good afternoon. I'm calling from Kithul Bank head office, card security unit. Your account has been marked inactive and will be suspended today unless we update your details now. | සුබ දහවලක්. මම Kithul Bank ප්‍රධාන කාර්යාලයේ කාඩ්පත් ආරක්ෂණ ඒකකයෙන් කතා කරන්නේ. ඔබේ ගිණුම අක්‍රිය ලෙස සලකුණු වී ඇති අතර, අපි දැන්ම ඔබේ විස්තර යාවත්කාලීන නොකළොත් අද එය අත්හිටුවනු ලැබේ. |
 | `steps.intro.replies[0].text` | I'll hang up and call the number on the back of my card. | මම ඇමතුම විසන්ධි කරලා මගේ කාඩ්පතේ පිටුපස ඇති අංකයට කතා කරන්නම්. |
 | `steps.intro.replies[0].feedback` | The best move. You choose the number, so you know who you are talking to. | හොඳම පියවර. අංකය තෝරන්නේ ඔබ නිසා, ඔබ කතා කරන්නේ කාටද කියලා ඔබ දන්නවා. |
 | `steps.intro.replies[1].text` | Oh no! What do I need to do? | අයියෝ! මම මොකද කරන්න ඕනේ? |
@@ -89,7 +89,7 @@ File: `scams/lk/lk-bank-otp-call.json`
 | `steps.proof.replies[0].text` | Knowing a few details proves nothing. I'll call the bank myself. | විස්තර කිහිපයක් දැනගැනීමෙන් කිසිවක් ඔප්පු වෙන්නේ නැහැ. මම බැංකුවට මම ම කතා කරන්නම්. |
 | `steps.proof.replies[1].text` | OK, that sounds right. | හරි, ඒක හරි වගේ. |
 | `steps.code.messages[0].text` | To keep your account active, I'm sending a verification code to your phone. Please read it to me. | ඔබේ ගිණුම සක්‍රියව තබා ගැනීමට, මම ඔබේ දුරකථනයට තහවුරු කිරීමේ කේතයක් එවනවා. කරුණාකර එය මට කියවන්න. |
-| `steps.code.messages[1].text` | [SMS] Ranwala Bank: 482913 is your OTP to ADD A NEW DEVICE to online banking. Do not share this code with anyone, including bank staff. | [SMS] Ranwala Bank: ඔන්ලයින් බැංකුකරණයට නව උපාංගයක් එක් කිරීමට ඔබේ OTP අංකය 482913. බැංකු කාර්ය මණ්ඩලය ඇතුළු කිසිවෙකුට මෙම අංකය ලබා නොදෙන්න. |
+| `steps.code.messages[1].text` | [SMS] Kithul Bank: 482913 is your OTP to ADD A NEW DEVICE to online banking. Do not share this code with anyone, including bank staff. | [SMS] Kithul Bank: ඔන්ලයින් බැංකුකරණයට නව උපාංගයක් එක් කිරීමට ඔබේ OTP අංකය 482913. බැංකු කාර්ය මණ්ඩලය ඇතුළු කිසිවෙකුට මෙම අංකය ලබා නොදෙන්න. |
 | `steps.code.replies[0].text` | The SMS says not to share it. I won't. | SMS එකේ කියනවා ඒක බෙදා ගන්න එපා කියලා. මම දෙන්නේ නැහැ. |
 | `steps.code.replies[1].text` | Read out the code. | කේතය කියවන්න. |
 | `steps.code.replies[1].feedback` | That code let the caller add their phone to your online banking. | ඒ කේතයෙන් අමතන්නාට ඔබේ ඔන්ලයින් බැංකුකරණයට තමන්ගේ ෆෝන් එක එක් කරන්න හැකි වුණා. |
@@ -97,7 +97,7 @@ File: `scams/lk/lk-bank-otp-call.json`
 | `steps.pressure.replies[0].text` | Hang up and call the bank on the number on my card. | ඇමතුම විසන්ධි කරලා කාඩ්පතේ ඇති අංකයෙන් බැංකුවට කතා කරන්න. |
 | `steps.pressure.replies[1].text` | Fine, here's the code. | හරි, මෙන්න කේතය. |
 | `steps.transfer.messages[0].text` | Thank you. One more code is coming to complete the update. Please read that one too. | ස්තූතියි. යාවත්කාලීන කිරීම අවසන් කිරීමට තවත් කේතයක් එනවා. කරුණාකර ඒකත් කියවන්න. |
-| `steps.transfer.messages[1].text` | [SMS] Ranwala Bank: 739105 is your OTP to approve a transfer of Rs. 185,000.00 to a new payee. | [SMS] Ranwala Bank: නව ලබන්නෙකුට රු. 185,000.00ක් මාරු කිරීම අනුමත කිරීමට ඔබේ OTP අංකය 739105. |
+| `steps.transfer.messages[1].text` | [SMS] Kithul Bank: 739105 is your OTP to approve a transfer of Rs. 185,000.00 to a new payee. | [SMS] Kithul Bank: නව ලබන්නෙකුට රු. 185,000.00ක් මාරු කිරීම අනුමත කිරීමට ඔබේ OTP අංකය 739105. |
 | `steps.transfer.replies[0].text` | That's a transfer! Hang up and call my bank right now. | ඒක මුදල් මාරුවක්! ඇමතුම විසන්ධි කරලා දැන්ම මගේ බැංකුවට කතා කරන්න. |
 | `steps.transfer.replies[0].feedback` | Reading the SMS stopped the transfer. Ask the bank to remove the new device and lock online banking. | SMS එක කියවීමෙන් මුදල් මාරුව නැවතුණා. නව උපාංගය ඉවත් කර ඔන්ලයින් බැංකුකරණය අගුළු දමන්න බැංකුවෙන් ඉල්ලන්න. |
 | `steps.transfer.replies[1].text` | Read out the second code. | දෙවැනි කේතයත් කියවන්න. |
@@ -134,14 +134,14 @@ File: `scams/lk/lk-genuine-bank-alert.json`
 | --- | --- | --- |
 | `title` | A card payment alert | කාඩ්පත් ගෙවීම් දැනුම්දීමක් |
 | `summary` | Your bank texts you about a payment on your card. | ඔබේ කාඩ්පතේ ගෙවීමක් ගැන බැංකුව කෙටි පණිවිඩයක් එවනවා. |
-| `sender` | RANWALA-BNK | RANWALA-BNK |
-| `context` | A minute ago you paid for groceries at Green Basket Supermarket with your Ranwala Bank debit card. | මිනිත්තුවකට කලින් ඔබ Ranwala Bank ඩෙබිට් කාඩ්පතෙන් Green Basket සුපිරි වෙළඳසැලේ බඩු සඳහා ගෙව්වා. |
-| `steps.alert.messages[0].text` | Ranwala Bank: Rs. 3,250.00 spent at GREEN BASKET SUPERMARKET with card ending 48XX. If this was not you, call the number on the back of your card. | Ranwala Bank: 48XX න් අවසන් වන කාඩ්පතෙන් GREEN BASKET SUPERMARKET හි රු. 3,250.00ක් වියදම් කර ඇත. මෙය ඔබ නොවේ නම්, ඔබේ කාඩ්පතේ පිටුපස ඇති අංකයට අමතන්න. |
+| `sender` | KITHUL-BNK | KITHUL-BNK |
+| `context` | A minute ago you paid for groceries at Green Basket Supermarket with your Kithul Bank debit card. | මිනිත්තුවකට කලින් ඔබ Kithul Bank ඩෙබිට් කාඩ්පතෙන් Green Basket සුපිරි වෙළඳසැලේ බඩු සඳහා ගෙව්වා. |
+| `steps.alert.messages[0].text` | Kithul Bank: Rs. 3,250.00 spent at GREEN BASKET SUPERMARKET with card ending 48XX. If this was not you, call the number on the back of your card. | Kithul Bank: 48XX න් අවසන් වන කාඩ්පතෙන් GREEN BASKET SUPERMARKET හි රු. 3,250.00ක් වියදම් කර ඇත. මෙය ඔබ නොවේ නම්, ඔබේ කාඩ්පතේ පිටුපස ඇති අංකයට අමතන්න. |
 | `steps.alert.replies[0].text` | That's my shopping. Nothing to do. | ඒ මගේ බඩු මිලදී ගැනීම. කරන්න දෙයක් නැහැ. |
 | `steps.alert.replies[1].text` | Banks get faked all the time. Delete it and stop reading bank texts. | බැංකු නමින් නිතරම ව්‍යාජ පණිවිඩ එනවා. මකලා දාලා බැංකු පණිවිඩ කියවන එක නවත්වන්න. |
 | `steps.alert.replies[1].feedback` | Real alerts like this help you spot fraud on your card. Ignoring all of them removes a useful protection. | මෙවැනි සැබෑ දැනුම්දීම් ඔබේ කාඩ්පතේ වංචා හඳුනා ගන්න උදව් වෙනවා. ඒවා සියල්ල නොසලකා හැරීමෙන් ප්‍රයෝජනවත් ආරක්ෂාවක් නැති වෙනවා. |
 | `steps.alert.replies[2].text` | Call the number on the back of my card to double-check. | තහවුරු කර ගන්න කාඩ්පතේ පිටුපස ඇති අංකයට කතා කරන්න. |
-| `steps.call.messages[0].text` | [You call the number on your card] Ranwala Bank: Yes, that payment of Rs. 3,250 at Green Basket is on your card. Is there anything else? We will never ask for your PIN or OTP. | [ඔබ කාඩ්පතේ ඇති අංකයට කතා කරනවා] Ranwala Bank: ඔව්, Green Basket හි රු. 3,250 ගෙවීම ඔබේ කාඩ්පතේ තියෙනවා. තව මොනවා හරි ඕනෙද? අපි කවදාවත් ඔබේ PIN හෝ OTP අංකය ඉල්ලන්නේ නැහැ. |
+| `steps.call.messages[0].text` | [You call the number on your card] Kithul Bank: Yes, that payment of Rs. 3,250 at Green Basket is on your card. Is there anything else? We will never ask for your PIN or OTP. | [ඔබ කාඩ්පතේ ඇති අංකයට කතා කරනවා] Kithul Bank: ඔව්, Green Basket හි රු. 3,250 ගෙවීම ඔබේ කාඩ්පතේ තියෙනවා. තව මොනවා හරි ඕනෙද? අපි කවදාවත් ඔබේ PIN හෝ OTP අංකය ඉල්ලන්නේ නැහැ. |
 | `steps.call.replies[0].text` | That's all, thanks. | එච්චරයි, ස්තූතියි. |
 | `steps.call.replies[1].text` | I still don't trust it. Cancel my card. | මම තවමත් විශ්වාස කරන්නේ නැහැ. මගේ කාඩ්පත අවලංගු කරන්න. |
 | `safeSigns.matchesPurchase.title` | It matches what you just did | ඔබ දැන් කළ දෙයට එය ගැළපෙනවා |

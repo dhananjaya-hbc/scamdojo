@@ -31,8 +31,8 @@
   },
   "sender": { "en": "Unknown number", "si": "නොදන්නා අංකයක්" },
   "context": {
-    "en": "You have an account and a debit card with Ranwala Bank.",
-    "si": "ඔබට Ranwala Bank හි ගිණුමක් සහ ඩෙබිට් කාඩ්පතක් තියෙනවා."
+    "en": "You have an account and a debit card with Kithul Bank.",
+    "si": "ඔබට Kithul Bank හි ගිණුමක් සහ ඩෙබිට් කාඩ්පතක් තියෙනවා."
   },
   "start": "intro",
   "steps": [
@@ -41,8 +41,8 @@
       "messages": [
         {
           "text": {
-            "en": "Good afternoon. I'm calling from Ranwala Bank head office, card security unit. Your account has been marked inactive and will be suspended today unless we update your details now.",
-            "si": "සුබ දහවලක්. මම Ranwala Bank ප්‍රධාන කාර්යාලයේ කාඩ්පත් ආරක්ෂණ ඒකකයෙන් කතා කරන්නේ. ඔබේ ගිණුම අක්‍රිය ලෙස සලකුණු වී ඇති අතර, අපි දැන්ම ඔබේ විස්තර යාවත්කාලීන නොකළොත් අද එය අත්හිටුවනු ලැබේ."
+            "en": "Good afternoon. I'm calling from Kithul Bank head office, card security unit. Your account has been marked inactive and will be suspended today unless we update your details now.",
+            "si": "සුබ දහවලක්. මම Kithul Bank ප්‍රධාන කාර්යාලයේ කාඩ්පත් ආරක්ෂණ ඒකකයෙන් කතා කරන්නේ. ඔබේ ගිණුම අක්‍රිය ලෙස සලකුණු වී ඇති අතර, අපි දැන්ම ඔබේ විස්තර යාවත්කාලීන නොකළොත් අද එය අත්හිටුවනු ලැබේ."
           },
           "clues": ["unexpectedCall", "threat"]
         }
@@ -101,8 +101,8 @@
         {
           "note": true,
           "text": {
-            "en": "[SMS] Ranwala Bank: 482913 is your OTP to ADD A NEW DEVICE to online banking. Do not share this code with anyone, including bank staff.",
-            "si": "[SMS] Ranwala Bank: ඔන්ලයින් බැංකුකරණයට නව උපාංගයක් එක් කිරීමට ඔබේ OTP අංකය 482913. බැංකු කාර්ය මණ්ඩලය ඇතුළු කිසිවෙකුට මෙම අංකය ලබා නොදෙන්න."
+            "en": "[SMS] Kithul Bank: 482913 is your OTP to ADD A NEW DEVICE to online banking. Do not share this code with anyone, including bank staff.",
+            "si": "[SMS] Kithul Bank: ඔන්ලයින් බැංකුකරණයට නව උපාංගයක් එක් කිරීමට ඔබේ OTP අංකය 482913. බැංකු කාර්ය මණ්ඩලය ඇතුළු කිසිවෙකුට මෙම අංකය ලබා නොදෙන්න."
           },
           "clues": ["otpWarning"]
         }
@@ -156,8 +156,8 @@
         {
           "note": true,
           "text": {
-            "en": "[SMS] Ranwala Bank: 739105 is your OTP to approve a transfer of Rs. 185,000.00 to a new payee.",
-            "si": "[SMS] Ranwala Bank: නව ලබන්නෙකුට රු. 185,000.00ක් මාරු කිරීම අනුමත කිරීමට ඔබේ OTP අංකය 739105."
+            "en": "[SMS] Kithul Bank: 739105 is your OTP to approve a transfer of Rs. 185,000.00 to a new payee.",
+            "si": "[SMS] Kithul Bank: නව ලබන්නෙකුට රු. 185,000.00ක් මාරු කිරීම අනුමත කිරීමට ඔබේ OTP අංකය 739105."
           },
           "clues": ["secondOtp"]
         }
