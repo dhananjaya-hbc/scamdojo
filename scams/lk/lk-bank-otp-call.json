@@ -1,0 +1,271 @@
+{
+  "id": "lk-bank-otp-call",
+  "country": "lk",
+  "category": "banking",
+  "channel": "call",
+  "isScam": true,
+  "sources": [
+    {
+      "url": "https://www.newswire.lk/2026/12/15/police-warn-of-2-major-banking-scams-targeting-sri-lankans-after-17-complaints-in-kandy/",
+      "title": "Police warn of 2 major banking scams targeting Sri Lankans after 17 complaints in Kandy",
+      "publisher": "Newswire",
+      "date": "2026-12-15"
+    },
+    {
+      "url": "https://asianmirror.lk/news/wave-of-financial-scams-in-kandy-as-fraudsters-impersonate-bank-officials/",
+      "title": "Wave of Financial Scams in Kandy as Fraudsters Impersonate Bank Officials",
+      "publisher": "Asian Mirror",
+      "date": "2026-11-20"
+    },
+    {
+      "url": "https://www.newswire.lk/2026/11/04/how-a-fake-bank-call-allegedly-cost-a-70-year-old-rs-4-6-million/",
+      "title": "How a fake bank call allegedly cost a 70-year-old Rs. 4.6 million",
+      "publisher": "Newswire",
+      "date": "2026-11-04"
+    }
+  ],
+  "title": { "en": "A call from \"your bank\"", "si": "\"ඔබේ බැංකුවෙන්\" ඇමතුමක්" },
+  "summary": {
+    "en": "A caller says there is a problem with your bank account.",
+    "si": "ඔබේ බැංකු ගිණුමේ ගැටලුවක් ඇති බව අමතන්නෙක් කියනවා."
+  },
+  "sender": { "en": "Unknown number", "si": "නොදන්නා අංකයක්" },
+  "context": {
+    "en": "You have an account and a debit card with Ranwala Bank.",
+    "si": "ඔබට Ranwala Bank හි ගිණුමක් සහ ඩෙබිට් කාඩ්පතක් තියෙනවා."
+  },
+  "start": "intro",
+  "steps": [
+    {
+      "id": "intro",
+      "messages": [
+        {
+          "text": {
+            "en": "Good afternoon. I'm calling from Ranwala Bank head office, card security unit. Your account has been marked inactive and will be suspended today unless we update your details now.",
+            "si": "සුබ දහවලක්. මම Ranwala Bank ප්‍රධාන කාර්යාලයේ කාඩ්පත් ආරක්ෂණ ඒකකයෙන් කතා කරන්නේ. ඔබේ ගිණුම අක්‍රිය ලෙස සලකුණු වී ඇති අතර, අපි දැන්ම ඔබේ විස්තර යාවත්කාලීන නොකළොත් අද එය අත්හිටුවනු ලැබේ."
+          },
+          "clues": ["unexpectedCall", "threat"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "I'll hang up and call the number on the back of my card.", "si": "මම ඇමතුම විසන්ධි කරලා මගේ කාඩ්පතේ පිටුපස ඇති අංකයට කතා කරන්නම්." },
+          "ending": "safe",
+          "feedback": {
+            "en": "The best move. You choose the number, so you know who you are talking to.",
+            "si": "හොඳම පියවර. අංකය තෝරන්නේ ඔබ නිසා, ඔබ කතා කරන්නේ කාටද කියලා ඔබ දන්නවා."
+          }
+        },
+        {
+          "text": { "en": "Oh no! What do I need to do?", "si": "අයියෝ! මම මොකද කරන්න ඕනේ?" },
+          "next": "code"
+        },
+        {
+          "text": { "en": "How do I know you're really from the bank?", "si": "ඔබ ඇත්තටම බැංකුවෙන් බව මම දැනගන්නේ කොහොමද?" },
+          "next": "proof"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "messages": [
+        {
+          "text": {
+            "en": "Of course. I can see your name on my screen, and your card ends in 48XX. That's how you know we are the bank.",
+            "si": "ඇත්තෙන්ම. මගේ තිරයේ ඔබේ නම පේනවා, ඔබේ කාඩ්පත අවසන් වෙන්නේ 48XX වලින්. අපි බැංකුව බව ඔබ දැනගන්නේ එහෙමයි."
+          },
+          "clues": ["knowsDetails"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Knowing a few details proves nothing. I'll call the bank myself.", "si": "විස්තර කිහිපයක් දැනගැනීමෙන් කිසිවක් ඔප්පු වෙන්නේ නැහැ. මම බැංකුවට මම ම කතා කරන්නම්." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "OK, that sounds right.", "si": "හරි, ඒක හරි වගේ." },
+          "next": "code"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "messages": [
+        {
+          "text": {
+            "en": "To keep your account active, I'm sending a verification code to your phone. Please read it to me.",
+            "si": "ඔබේ ගිණුම සක්‍රියව තබා ගැනීමට, මම ඔබේ දුරකථනයට තහවුරු කිරීමේ කේතයක් එවනවා. කරුණාකර එය මට කියවන්න."
+          },
+          "clues": ["asksOtp"]
+        },
+        {
+          "text": {
+            "en": "[SMS] Ranwala Bank: 482913 is your OTP to ADD A NEW DEVICE to online banking. Do not share this code with anyone, including bank staff.",
+            "si": "[SMS] Ranwala Bank: ඔන්ලයින් බැංකුකරණයට නව උපාංගයක් එක් කිරීමට ඔබේ OTP අංකය 482913. බැංකු කාර්ය මණ්ඩලය ඇතුළු කිසිවෙකුට මෙම අංකය ලබා නොදෙන්න."
+          },
+          "clues": ["otpWarning"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "The SMS says not to share it. I won't.", "si": "SMS එකේ කියනවා ඒක බෙදා ගන්න එපා කියලා. මම දෙන්නේ නැහැ." },
+          "next": "pressure"
+        },
+        {
+          "text": { "en": "Read out the code.", "si": "කේතය කියවන්න." },
+          "next": "transfer",
+          "feedback": {
+            "en": "That code let the caller add their phone to your online banking.",
+            "si": "ඒ කේතයෙන් අමතන්නාට ඔබේ ඔන්ලයින් බැංකුකරණයට තමන්ගේ ෆෝන් එක එක් කරන්න හැකි වුණා."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "messages": [
+        {
+          "text": {
+            "en": "Sir, Madam, if you don't give the code in 2 minutes your account will be blocked and your money frozen. Please cooperate, I'm trying to help you.",
+            "si": "මහත්මයා, මහත්මිය, මිනිත්තු 2ක් ඇතුළත කේතය නොදුන්නොත් ඔබේ ගිණුම අවහිර වී ඔබේ මුදල් අත්හිටුවනු ලැබේ. කරුණාකර සහයෝගය දෙන්න, මම ඔබට උදව් කරන්න හදන්නේ."
+          },
+          "clues": ["pressure"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Hang up and call the bank on the number on my card.", "si": "ඇමතුම විසන්ධි කරලා කාඩ්පතේ ඇති අංකයෙන් බැංකුවට කතා කරන්න." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "Fine, here's the code.", "si": "හරි, මෙන්න කේතය." },
+          "next": "transfer"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "messages": [
+        {
+          "text": {
+            "en": "Thank you. One more code is coming to complete the update. Please read that one too.",
+            "si": "ස්තූතියි. යාවත්කාලීන කිරීම අවසන් කිරීමට තවත් කේතයක් එනවා. කරුණාකර ඒකත් කියවන්න."
+          }
+        },
+        {
+          "text": {
+            "en": "[SMS] Ranwala Bank: 739105 is your OTP to approve a transfer of Rs. 185,000.00 to a new payee.",
+            "si": "[SMS] Ranwala Bank: නව ලබන්නෙකුට රු. 185,000.00ක් මාරු කිරීම අනුමත කිරීමට ඔබේ OTP අංකය 739105."
+          },
+          "clues": ["secondOtp"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "That's a transfer! Hang up and call my bank right now.", "si": "ඒක මුදල් මාරුවක්! ඇමතුම විසන්ධි කරලා දැන්ම මගේ බැංකුවට කතා කරන්න." },
+          "ending": "risky",
+          "feedback": {
+            "en": "Reading the SMS stopped the transfer. Ask the bank to remove the new device and lock online banking.",
+            "si": "SMS එක කියවීමෙන් මුදල් මාරුව නැවතුණා. නව උපාංගය ඉවත් කර ඔන්ලයින් බැංකුකරණය අගුළු දමන්න බැංකුවෙන් ඉල්ලන්න."
+          }
+        },
+        {
+          "text": { "en": "Read out the second code.", "si": "දෙවැනි කේතයත් කියවන්න." },
+          "ending": "scammed"
+        }
+      ]
+    }
+  ],
+  "redFlags": {
+    "unexpectedCall": {
+      "title": { "en": "An unexpected call from \"the bank\"", "si": "\"බැංකුවෙන්\" අනපේක්ෂිත ඇමතුමක්" },
+      "explanation": {
+        "en": "Anyone can say they are from your bank, and the caller ID can be faked. Hang up and call the number on your card or statement.",
+        "si": "ඕනෑම කෙනෙකුට තමන් ඔබේ බැංකුවෙන් කියලා කියන්න පුළුවන්, අමතන්නාගේ අංකයත් ව්‍යාජ ලෙස පෙන්වන්න පුළුවන්. ඇමතුම විසන්ධි කර ඔබේ කාඩ්පතේ හෝ ප්‍රකාශයේ ඇති අංකයට කතා කරන්න."
+      }
+    },
+    "threat": {
+      "title": { "en": "A threat: \"suspended today\"", "si": "තර්ජනයක්: \"අද අත්හිටුවනවා\"" },
+      "explanation": {
+        "en": "Fear of losing access to your money makes it hard to think. Banks give you time and other ways to fix real problems.",
+        "si": "ඔබේ මුදල් අහිමි වේවි කියන බය නිසා හිතන්න අමාරු වෙනවා. සැබෑ ගැටලු විසඳන්න බැංකු ඔබට කාලය සහ වෙනත් ක්‍රම ලබා දෙනවා."
+      }
+    },
+    "knowsDetails": {
+      "title": { "en": "They know some of your details", "si": "ඔවුන් ඔබේ විස්තර කිහිපයක් දන්නවා" },
+      "explanation": {
+        "en": "Names and the last digits of cards are often leaked or guessed. Knowing them does not prove someone works at your bank.",
+        "si": "නම් සහ කාඩ්පතේ අවසාන ඉලක්කම් බොහෝ විට කාන්දු වෙනවා හෝ අනුමාන කරනවා. ඒවා දැනගැනීමෙන් කෙනෙක් ඔබේ බැංකුවේ වැඩ කරන බව ඔප්පු වෙන්නේ නැහැ."
+      }
+    },
+    "asksOtp": {
+      "title": { "en": "Asking for your OTP", "si": "ඔබේ OTP අංකය ඉල්ලීම" },
+      "explanation": {
+        "en": "An OTP is like your signature. A real bank will never ask you to read it out over the phone.",
+        "si": "OTP අංකයක් ඔබේ අත්සන වගේ. සැබෑ බැංකුවක් කවදාවත් එය දුරකථනයෙන් කියවන්න කියන්නේ නැහැ."
+      }
+    },
+    "otpWarning": {
+      "title": { "en": "The SMS says what the code really does", "si": "කේතය ඇත්තටම කරන්නේ මොකක්ද කියලා SMS එකේ තියෙනවා" },
+      "explanation": {
+        "en": "The code was to add a new device, not to \"keep your account active\". The message also says not to share it, even with bank staff.",
+        "si": "කේතය නව උපාංගයක් එක් කිරීමටයි, \"ගිණුම සක්‍රියව තබා ගැනීමට\" නොවෙයි. බැංකු කාර්ය මණ්ඩලයටවත් එය නොදෙන්න කියලත් පණිවිඩයේ තියෙනවා."
+      }
+    },
+    "pressure": {
+      "title": { "en": "A countdown", "si": "කාල ගණනයක්" },
+      "explanation": {
+        "en": "\"Two minutes\" leaves no time to check. If a caller won't let you hang up and call back, that tells you enough.",
+        "si": "\"මිනිත්තු දෙකක්\" කියන්නේ පරීක්ෂා කරන්න කාලයක් නැහැ. ඇමතුම විසන්ධි කර නැවත කතා කරන්න අමතන්නා ඉඩ නොදෙනවා නම්, ඒකෙන්ම ඇති තරම් තේරෙනවා."
+      }
+    },
+    "secondOtp": {
+      "title": { "en": "A second code for a transfer", "si": "මුදල් මාරුවක් සඳහා දෙවැනි කේතයක්" },
+      "explanation": {
+        "en": "The second OTP approves sending Rs. 185,000 to a new payee. Read every OTP message: it tells you what you are approving.",
+        "si": "දෙවැනි OTP අංකයෙන් නව ලබන්නෙකුට රු. 185,000ක් යැවීම අනුමත කරනවා. සෑම OTP පණිවිඩයක්ම කියවන්න: ඔබ අනුමත කරන්නේ මොකක්ද කියලා එහි තියෙනවා."
+      }
+    }
+  },
+  "endings": {
+    "safe": {
+      "title": { "en": "You called the bank yourself", "si": "ඔබ බැංකුවට ඔබම කතා කළා" },
+      "text": {
+        "en": "When you call the number on your card, you reach the real bank. There was nothing wrong with your account.",
+        "si": "ඔබේ කාඩ්පතේ ඇති අංකයට කතා කළාම, ඔබට සැබෑ බැංකුව හමු වෙනවා. ඔබේ ගිණුමේ කිසිම වරදක් තිබුණේ නැහැ."
+      }
+    },
+    "risky": {
+      "title": { "en": "Stopped at the last moment", "si": "අන්තිම මොහොතේ නැවැත්තුවා" },
+      "text": {
+        "en": "The first code gave the caller access to your online banking. Call your bank now so they can remove the new device and secure your account.",
+        "si": "පළමු කේතයෙන් අමතන්නාට ඔබේ ඔන්ලයින් බැංකුකරණයට ප්‍රවේශය ලැබුණා. නව උපාංගය ඉවත් කර ඔබේ ගිණුම ආරක්ෂා කිරීමට දැන්ම ඔබේ බැංකුවට කතා කරන්න."
+      }
+    },
+    "scammed": {
+      "title": { "en": "Rs. 185,000 transferred", "si": "රු. 185,000ක් මාරු කළා" },
+      "text": {
+        "en": "Two codes were enough to take over the account and move the money. Call your bank immediately; the faster you act, the better the chance of stopping the money.",
+        "si": "ගිණුම පවරා ගෙන මුදල් මාරු කිරීමට කේත දෙකක් ඇති වුණා. වහාම ඔබේ බැංකුවට කතා කරන්න; ඔබ කොතරම් ඉක්මනින් ක්‍රියා කරනවාද, මුදල් නවත්වා ගැනීමේ හැකියාව එතරම් වැඩියි."
+      }
+    }
+  },
+  "ifItHappened": [
+    {
+      "en": "Call your bank on the number on your card or statement, not a number the caller gave you. Ask them to lock online banking, remove unknown devices and stop any transfers.",
+      "si": "අමතන්නා දුන් අංකයකට නොව, ඔබේ කාඩ්පතේ හෝ ප්‍රකාශයේ ඇති අංකයෙන් බැංකුවට කතා කරන්න. ඔන්ලයින් බැංකුකරණය අගුළු දමා, නොදන්නා උපාංග ඉවත් කර, මුදල් මාරු නවත්වන්න කියන්න."
+    },
+    {
+      "en": "Change your online banking password and PIN once the bank says it is safe.",
+      "si": "ආරක්ෂිත බව බැංකුව කී පසු ඔබේ ඔන්ලයින් බැංකුකරණ මුරපදය සහ PIN අංකය වෙනස් කරන්න."
+    },
+    {
+      "en": "Report it to the police and to Sri Lanka CERT through their official websites. Write down the time of the call and the number that called you.",
+      "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT ආයතනයට ඔවුන්ගේ නිල වෙබ් අඩවි හරහා වාර්තා කරන්න. ඇමතුම ලැබුණු වේලාව සහ ඇමතූ අංකය ලියා තබා ගන්න."
+    },
+    {
+      "en": "Tell older relatives about this call. Callers often target people who trust anyone who sounds official.",
+      "si": "මෙම ඇමතුම ගැන වැඩිහිටි ඥාතීන්ට කියන්න. නිල කෙනෙක් වගේ කතා කරන ඕනෑම කෙනෙකු විශ්වාස කරන අය අමතන්නන්ගේ ඉලක්කය වෙනවා."
+    }
+  ]
+}
