@@ -1,0 +1,29 @@
+name: Translation fix
+description: Suggest better wording in Sinhala, English or another language.
+labels: ["translation"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Sinhala
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is the text?
+      description: The key from SINHALA_REVIEW.md, or the scenario and step.
+      placeholder: lk-parcel-fee-sms · steps.sms.messages[0].text
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested text
+    validations:
+      required: true

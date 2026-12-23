@@ -1,0 +1,43 @@
+name: New scam idea
+description: Suggest a scam that ScamDojo should teach people to spot.
+title: "Scam idea: "
+labels: ["content", "new scam"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please **do not** paste real phone numbers, links, names or screenshots
+        that show anyone's personal details. Describe the scam in your own words.
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: Sri Lanka
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: How does it arrive?
+      options: [Text message (SMS), Chat app, Phone call, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens?
+      description: Step by step, from the target's point of view.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources
+      description: Links to news articles, police, CERT or bank warnings showing this scam really happens. Leave empty if you don't have one — please don't guess.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: I have not included anyone's personal data.
+          required: true

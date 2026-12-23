@@ -1,0 +1,27 @@
+name: Bug or accessibility problem
+description: Something doesn't work, looks wrong, or is hard to use.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open "A parcel is waiting"
+        2. Choose ...
+  - type: input
+    id: device
+    attributes:
+      label: Device, browser and language
+      placeholder: Android phone, Chrome, Sinhala
+  - type: dropdown
+    id: assistive
+    attributes:
+      label: Were you using assistive technology?
+      options: ["No", Screen reader, Keyboard only, Zoom / large text, Other]
