@@ -5,7 +5,7 @@
   "channel": "sms",
   "isScam": true,
   "sources": [
-    { "url": "https://news.example/report", "title": "Test source", "publisher": "Example News", "date": "2026-01-01" }
+    { "url": "https://www.newswire.lk/wmvd", "title": "Test source", "publisher": "Newswire", "date": "2026-01-01" }
   ],
   "title": { "en": "Test scam", "si": "පරීක්ෂණ වංචාව" },
   "summary": { "en": "A test.", "si": "පරීක්ෂණයක්." },

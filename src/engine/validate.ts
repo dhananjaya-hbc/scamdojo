@@ -37,6 +37,8 @@ export interface ValidateContext {
   folder?: string;
 }
 
+/** example.com/.org/.net and *.example are reserved for placeholders (RFC 2606). */
+const PLACEHOLDER_HOST = /(^|\.)example(\.(com|org|net))?$/i;
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 type Obj = Record<string, unknown>;
@@ -113,7 +115,11 @@ export function validateScam(data: unknown, ctx: ValidateContext = {}): Issue[] 
     data.sources.forEach((s, i) => {
       const p = `sources[${i}]`;
       if (!isObj(s)) return add('bad-source', p, 'Each source must be an object with url, title and publisher.');
-      if (!isStr(s.url) || !/^https:\/\/[^\s/]+\.[^\s]+$/.test(s.url)) add('bad-source', `${p}.url`, 'Source url must start with https://.');
+      if (!isStr(s.url) || !/^https:\/\/[^\s/]+\.[^\s]+$/.test(s.url)) {
+        add('bad-source', `${p}.url`, 'Source url must start with https://.');
+      } else if (PLACEHOLDER_HOST.test(new URL(s.url).hostname)) {
+        add('bad-source', `${p}.url`, 'Replace the placeholder with a real public source.');
+      }
       if (!isStr(s.title)) add('bad-source', `${p}.title`, 'Source title is required.');
       if (!isStr(s.publisher)) add('bad-source', `${p}.publisher`, 'Source publisher is required.');
       if (s.date !== undefined && (typeof s.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date))) {

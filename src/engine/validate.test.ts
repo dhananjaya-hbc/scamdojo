@@ -70,10 +70,14 @@ describe('validateScam', () => {
     expect(codes(g)).toContain('ending-unreachable');
   });
 
-  it('rejects non-https sources', () => {
+  it('rejects non-https and placeholder sources', () => {
     const g = genuine();
-    g.sources = [{ url: 'http://news.example', title: 'x', publisher: 'y' }];
+    g.sources = [{ url: 'http://news.lk/a', title: 'x', publisher: 'y' }];
     expect(codes(g)).toContain('bad-source');
+    for (const url of ['https://example.org/x', 'https://news.example/x', 'https://www.example.com/']) {
+      g.sources = [{ url, title: 'x', publisher: 'y' }];
+      expect(codes(g), url).toContain('bad-source');
+    }
   });
 
   it('checks translations of the optional context', () => {

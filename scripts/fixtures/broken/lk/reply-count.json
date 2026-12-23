@@ -6,9 +6,9 @@
   "isScam": true,
   "sources": [
     {
-      "url": "https://news.example/report",
+      "url": "https://www.newswire.lk/wmvd",
       "title": "Test source",
-      "publisher": "Example News",
+      "publisher": "Newswire",
       "date": "2026-01-01"
     }
   ],
