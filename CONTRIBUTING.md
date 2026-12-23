@@ -54,6 +54,7 @@ Fill in the fields. The template shows each one.
 | `context` | Optional: what the player was doing before the message arrived |
 | `start` | The `id` of the first step |
 | `steps` | Each step has `messages` (from the other side) and 2 or 3 `replies` |
+| `note` | Optional on a message: `true` for something the player sees that the sender doesn't say, such as a web page or an SMS arriving during a call |
 | `replies` | Each reply has `next` (another step id) **or** `ending` (`safe`, `risky`, `scammed`) |
 | `redFlags` | Warning signs, each with a `title` and `explanation`. Attach them to messages with `"clues": ["flagId"]` |
 | `endings` | `safe`, `risky` and `scammed` for scams; `safe` and `overcautious` for genuine messages |
