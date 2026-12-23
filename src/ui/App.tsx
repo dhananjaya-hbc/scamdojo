@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Scam } from '../engine/types';
 import { Game } from './Game';
 import { Home } from './Home';
@@ -11,6 +12,20 @@ export function App({ scams }: { scams: Scam[] }) {
   const { t } = useI18n();
   const [route, go] = useHashRoute();
   const { results, record, reset } = useResults();
+
+  // On navigation, move focus to the new page's heading so screen readers announce it.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const heading = document.querySelector<HTMLElement>('main h1');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }, [route]);
 
   let page;
   if (route.name === 'play') {

@@ -34,11 +34,13 @@ describe('App', () => {
     renderWithI18n(<App scams={[scam]} />);
 
     await user.click(screen.getByRole('link', { name: 'Start playing' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'TestCo' })).toHaveFocus();
     await user.click(await screen.findByRole('button', { name: 'Ignore' }));
     expect(await screen.findByRole('heading', { name: 'Safe' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'See your score' }));
     expect(await screen.findByText('You handled 1 of 1 scenarios safely.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Your score' })).toHaveFocus();
     expect(screen.getByText('You stayed safe')).toBeInTheDocument();
 
     // No share sheet and a blocked clipboard: the link is shown to copy by hand.

@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { scoreResults, type Results } from '../engine/game';
 import type { Scam } from '../engine/types';
 import { format } from '../i18n/strings';
@@ -14,10 +13,7 @@ interface Props {
 
 export function Score({ scams, results, onReset }: Props) {
   const { t, tx } = useI18n();
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const score = scoreResults(results, scams.map((s) => s.id));
-
-  useEffect(() => headingRef.current?.focus(), []);
 
   const message =
     score.played === 0
@@ -30,7 +26,7 @@ export function Score({ scams, results, onReset }: Props) {
 
   return (
     <section className="score" aria-labelledby="score-title">
-      <h1 id="score-title" ref={headingRef} tabIndex={-1}>
+      <h1 id="score-title" tabIndex={-1}>
         {t.scoreTitle}
       </h1>
       {score.played > 0 && (
