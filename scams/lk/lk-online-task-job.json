@@ -1,0 +1,282 @@
+{
+  "id": "lk-online-task-job",
+  "country": "lk",
+  "category": "jobs",
+  "channel": "chat",
+  "isScam": true,
+  "sources": [
+    {
+      "url": "https://www.adaderana.lk/news/117068/police-warn-of-surge-in-online-financial-scams",
+      "title": "Police warn of surge in online financial scams",
+      "publisher": "Ada Derana",
+      "date": "2026-01-12"
+    },
+    {
+      "url": "https://www.ft.lk/news/Police-warn-of-surge-in-online-financial-fraud/56-786885",
+      "title": "Police warn of surge in online financial fraud",
+      "publisher": "Daily FT",
+      "date": "2026-01-13"
+    },
+    {
+      "url": "https://hackaware.org/telegram-scams-in-sri-lanka/",
+      "title": "Inside Telegram – The Frontier for Scams in Sri Lanka",
+      "publisher": "HackAware",
+      "date": "2025-09-06"
+    }
+  ],
+  "title": { "en": "Easy part-time job", "si": "පහසු අර්ධකාලීන රැකියාවක්" },
+  "summary": {
+    "en": "Someone on a chat app offers paid work you can do from your phone.",
+    "si": "චැට් ඇප් එකකදී කෙනෙක් ඔබේ ෆෝන් එකෙන් කළ හැකි ගෙවීම් සහිත වැඩක් පිරිනමනවා."
+  },
+  "sender": { "en": "Nadeesha · BrightTask HR", "si": "නදීෂා · BrightTask HR" },
+  "context": {
+    "en": "You are looking for extra income and recently shared your CV online.",
+    "si": "ඔබ අමතර ආදායමක් සොයමින් සිටින අතර මෑතකදී ඔබේ CV එක අන්තර්ජාලයේ බෙදා ගත්තා."
+  },
+  "start": "offer",
+  "steps": [
+    {
+      "id": "offer",
+      "messages": [
+        {
+          "text": {
+            "en": "Hi! 😊 We found your profile. BrightTask Media is hiring part-time online staff. Simple tasks: like videos and send screenshots. Earn Rs. 3,000–8,000 per day from home!",
+            "si": "හායි! 😊 අපිට ඔබේ පැතිකඩ හමු වුණා. BrightTask Media අර්ධකාලීන ඔන්ලයින් සේවකයින් බඳවා ගන්නවා. සරල වැඩ: වීඩියෝවලට like කරලා screenshot එවන්න. ගෙදර ඉඳන් දිනකට රු. 3,000–8,000ක් උපයන්න!"
+          },
+          "clues": ["unsolicited", "tooGood"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "No thanks.", "si": "එපා, ස්තූතියි." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "Sounds great! Tell me more.", "si": "හරිම හොඳයි! තව කියන්න." },
+          "next": "tasks"
+        },
+        {
+          "text": { "en": "What is the company's address and official email?", "si": "සමාගමේ ලිපිනය සහ නිල ඊමේල් ලිපිනය මොකක්ද?" },
+          "next": "vague",
+          "feedback": {
+            "en": "Good instinct: a real employer can answer this easily.",
+            "si": "හොඳ අදහසක්: සැබෑ සේවා යෝජකයෙකුට මෙයට පහසුවෙන් පිළිතුරු දෙන්න පුළුවන්."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vague",
+      "messages": [
+        {
+          "text": {
+            "en": "We are an international digital marketing agency 🌍 No office visit needed, all online. HR team is very busy so please start today. Only 5 places left!",
+            "si": "අපි ජාත්‍යන්තර ඩිජිටල් අලෙවිකරණ ආයතනයක් 🌍 කාර්යාලයට එන්න අවශ්‍ය නැහැ, සියල්ල ඔන්ලයින්. HR කණ්ඩායම ගොඩක් කාර්යබහුල නිසා අදම පටන් ගන්න. තව ඉඩ 5ක් විතරයි!"
+          },
+          "clues": ["vague", "pressure"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "That's not an answer. I'll stop here.", "si": "ඒක පිළිතුරක් නෙවෙයි. මම මෙතනින් නවතිනවා." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "OK, I don't want to miss out. Let's start.", "si": "හරි, මට මේක මඟ හැරෙන්න ඕනේ නැහැ. පටන් ගමු." },
+          "next": "tasks"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "messages": [
+        {
+          "text": {
+            "en": "Task 1: like these 3 videos and send screenshots 👉 brighttask-media.example/t1",
+            "si": "වැඩ 1: මේ වීඩියෝ 3ට like කරලා screenshot එවන්න 👉 brighttask-media.example/t1"
+          }
+        },
+        {
+          "text": {
+            "en": "Also send your bank account number and full name so we can pay your salary today 💰",
+            "si": "අද ඔබේ වැටුප ගෙවන්න පුළුවන් වෙන්න ඔබේ බැංකු ගිණුම් අංකය සහ සම්පූර්ණ නම එවන්න 💰"
+          },
+          "clues": ["accountForPay"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Send my account number.", "si": "මගේ ගිණුම් අංකය යවන්න." },
+          "next": "paid"
+        },
+        {
+          "text": { "en": "I'm not sending bank details to a stranger in a chat.", "si": "චැට් එකක ඉන්න නොදන්න කෙනෙකුට මම බැංකු විස්තර යවන්නේ නැහැ." },
+          "ending": "safe"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "messages": [
+        {
+          "text": {
+            "en": "✅ Rs. 450 sent to your account for 3 tasks! Welcome to the team 🎉",
+            "si": "✅ වැඩ 3ක් සඳහා ඔබේ ගිණුමට රු. 450ක් යැව්වා! කණ්ඩායමට සාදරයෙන් පිළිගනිමු 🎉"
+          },
+          "clues": ["smallPay"]
+        },
+        {
+          "text": {
+            "en": "Now join our VIP task group: 30% commission! To unlock VIP tasks, deposit Rs. 10,000. You get it back with commission within 1 hour.",
+            "si": "දැන් අපේ VIP වැඩ කණ්ඩායමට එකතු වෙන්න: 30% කොමිස්! VIP වැඩ විවෘත කර ගැනීමට රු. 10,000ක් තැන්පත් කරන්න. පැයක් ඇතුළත කොමිස් එක්කම ඒක ආපසු ලැබෙනවා."
+          },
+          "clues": ["deposit"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Pay money to get a job? No. I'm stopping.", "si": "රැකියාවක් ගන්න සල්ලි ගෙවන්නද? නැහැ. මම නවතිනවා." },
+          "ending": "risky",
+          "feedback": {
+            "en": "Right decision. But they have your account number, so watch your account and tell your bank.",
+            "si": "නිවැරදි තීරණය. නමුත් ඔවුන් ළඟ ඔබේ ගිණුම් අංකය තියෙනවා, ඒ නිසා ගිණුම ගැන විමසිලිමත් වී බැංකුවට දන්වන්න."
+          }
+        },
+        {
+          "text": { "en": "They already paid me, so it must be real. Deposit Rs. 10,000.", "si": "ඔවුන් දැනටමත් මට ගෙව්වා, ඒ නිසා මේක ඇත්ත වෙන්න ඕනේ. රු. 10,000ක් තැන්පත් කරන්න." },
+          "next": "frozen"
+        }
+      ]
+    },
+    {
+      "id": "frozen",
+      "messages": [
+        {
+          "text": {
+            "en": "Deposit received ✅ Your balance: Rs. 13,000. ⚠️ Task error! To withdraw, you must finish the next task bundle: deposit Rs. 35,000. Otherwise your balance will be frozen.",
+            "si": "තැන්පතුව ලැබුණා ✅ ඔබේ ශේෂය: රු. 13,000. ⚠️ වැඩ දෝෂයක්! මුදල් ආපසු ගැනීමට ඊළඟ වැඩ පැකේජය අවසන් කළ යුතුයි: රු. 35,000ක් තැන්පත් කරන්න. නැතහොත් ඔබේ ශේෂය අත්හිටුවනු ලැබේ."
+          },
+          "clues": ["fakeBalance"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Deposit Rs. 35,000 to unlock my money.", "si": "මගේ මුදල් නිදහස් කර ගන්න රු. 35,000ක් තැන්පත් කරන්න." },
+          "ending": "scammed",
+          "feedback": {
+            "en": "Each payment unlocks a new \"error\". The balance on screen was never real.",
+            "si": "සෑම ගෙවීමකින්ම අලුත් \"දෝෂයක්\" එනවා. තිරයේ තිබුණු ශේෂය කවදාවත් සැබෑ එකක් නොවෙයි."
+          }
+        },
+        {
+          "text": { "en": "Stop. Don't send any more, and report it.", "si": "නවත්වන්න. තවත් කිසිවක් යවන්න එපා, වාර්තා කරන්න." },
+          "ending": "scammed",
+          "feedback": {
+            "en": "The Rs. 10,000 is lost, but stopping now was the best choice. Scammers count on you paying more to win it back.",
+            "si": "රු. 10,000 නැති වුණා, නමුත් දැන් නැවැත්වීම හොඳම තේරීමයි. ඒක ආපසු දිනා ගන්න ඔබ තවත් ගෙවයි කියලා වංචාකරුවන් බලාපොරොත්තු වෙනවා."
+          }
+        }
+      ]
+    }
+  ],
+  "redFlags": {
+    "unsolicited": {
+      "title": { "en": "A job offer out of nowhere", "si": "හදිසියේ ආපු රැකියා පිරිනැමීමක්" },
+      "explanation": {
+        "en": "You didn't apply. Real employers rarely recruit through a random chat message.",
+        "si": "ඔබ අයදුම් කළේ නැහැ. සැබෑ සේවා යෝජකයින් අහඹු චැට් පණිවිඩයකින් සේවකයින් බඳවා ගන්නේ කලාතුරකින්."
+      }
+    },
+    "tooGood": {
+      "title": { "en": "Big pay for tiny tasks", "si": "කුඩා වැඩවලට විශාල වැටුපක්" },
+      "explanation": {
+        "en": "Thousands of rupees a day for liking videos is not how real work pays. That promise is the hook.",
+        "si": "වීඩියෝවලට like කිරීමට දිනකට රුපියල් දහස් ගණනක් කියන්නේ සැබෑ රැකියාවක් ගෙවන ආකාරය නොවෙයි. ඒ පොරොන්දුව තමයි ඇම."
+      }
+    },
+    "vague": {
+      "title": { "en": "No address, no official contact", "si": "ලිපිනයක් නැහැ, නිල සම්බන්ධතාවක් නැහැ" },
+      "explanation": {
+        "en": "When asked a simple question about the company, the answer is vague. A real company can give an address, registration and official email.",
+        "si": "සමාගම ගැන සරල ප්‍රශ්නයක් ඇසූ විට, පිළිතුර අපැහැදිලියි. සැබෑ සමාගමකට ලිපිනයක්, ලියාපදිංචි විස්තර සහ නිල ඊමේල් එකක් දෙන්න පුළුවන්."
+      }
+    },
+    "pressure": {
+      "title": { "en": "\"Only 5 places left\"", "si": "\"තව ඉඩ 5ක් විතරයි\"" },
+      "explanation": {
+        "en": "Fake scarcity pushes you to decide before you check.",
+        "si": "ව්‍යාජ හිඟයක් පෙන්වන්නේ ඔබ පරීක්ෂා කරන්න කලින් තීරණය කරන්න පොළඹවන්න."
+      }
+    },
+    "accountForPay": {
+      "title": { "en": "Bank details to a stranger", "si": "නොදන්නා කෙනෙකුට බැංකු විස්තර" },
+      "explanation": {
+        "en": "Scammers may use your account to move stolen money, which can get you into trouble. Only share bank details with an employer you have verified.",
+        "si": "වංචාකරුවන් සොරකම් කළ මුදල් හුවමාරු කරන්න ඔබේ ගිණුම භාවිතා කරන්න පුළුවන්, එයින් ඔබ කරදරයක පැටලෙන්න පුළුවන්. බැංකු විස්තර බෙදා ගන්න ඔබ තහවුරු කරගත් සේවා යෝජකයෙකු සමඟ පමණයි."
+      }
+    },
+    "smallPay": {
+      "title": { "en": "A small payment to win your trust", "si": "ඔබේ විශ්වාසය දිනා ගැනීමට කුඩා ගෙවීමක්" },
+      "explanation": {
+        "en": "Getting Rs. 450 makes the job feel real. It is a cheap way to make you trust them before they ask for much more.",
+        "si": "රු. 450ක් ලැබීමෙන් රැකියාව සැබෑ එකක් වගේ දැනෙනවා. ඊට වඩා ගොඩක් වැඩි මුදලක් ඉල්ලන්න කලින් ඔබේ විශ්වාසය දිනා ගන්න ලාභ ක්‍රමයක් ඒක."
+      }
+    },
+    "deposit": {
+      "title": { "en": "Paying to work", "si": "වැඩ කරන්න ගෙවීම" },
+      "explanation": {
+        "en": "A real job pays you. If you are asked to deposit money to \"unlock\" tasks, it is a scam.",
+        "si": "සැබෑ රැකියාවක් ඔබට ගෙවනවා. වැඩ \"විවෘත කර ගැනීමට\" මුදල් තැන්පත් කරන්න කියනවා නම්, එය වංචාවක්."
+      }
+    },
+    "fakeBalance": {
+      "title": { "en": "A balance you can't withdraw", "si": "ආපසු ගත නොහැකි ශේෂයක්" },
+      "explanation": {
+        "en": "The \"balance\" is just a number on a screen they control. Every withdrawal attempt leads to another fee.",
+        "si": "\"ශේෂය\" කියන්නේ ඔවුන් පාලනය කරන තිරයක ඇති අංකයක් පමණයි. මුදල් ගන්න හදන සෑම වතාවකම තවත් ගාස්තුවක් එනවා."
+      }
+    }
+  },
+  "endings": {
+    "safe": {
+      "title": { "en": "You walked away", "si": "ඔබ ඉවත් වුණා" },
+      "text": {
+        "en": "You didn't share your bank details or pay anything. Real jobs don't ask you to pay to start.",
+        "si": "ඔබ බැංකු විස්තර බෙදා ගත්තේවත් කිසිවක් ගෙව්වේවත් නැහැ. සැබෑ රැකියා පටන් ගන්න ගෙවන්න කියන්නේ නැහැ."
+      }
+    },
+    "risky": {
+      "title": { "en": "You stopped before paying", "si": "ගෙවන්න කලින් ඔබ නැවැත්තුවා" },
+      "text": {
+        "en": "You didn't lose money, but the scammers have your account number. Tell your bank and watch for unexpected deposits — don't forward money for anyone.",
+        "si": "ඔබට මුදල් අහිමි වුණේ නැහැ, නමුත් වංචාකරුවන් ළඟ ඔබේ ගිණුම් අංකය තියෙනවා. බැංකුවට දන්වා අනපේක්ෂිත තැන්පතු ගැන විමසිලිමත් වන්න — කිසිවෙකු වෙනුවෙන් මුදල් ඉදිරියට යවන්න එපා."
+      }
+    },
+    "scammed": {
+      "title": { "en": "The deposits are gone", "si": "තැන්පතු නැති වුණා" },
+      "text": {
+        "en": "The small payment was bait and the balance was fake. Many people lose far more by paying again to unlock their \"earnings\". Stop paying and get help.",
+        "si": "කුඩා ගෙවීම ඇමක් වූ අතර ශේෂය ව්‍යාජයි. තමන්ගේ \"ඉපැයීම්\" නිදහස් කර ගන්න නැවත ගෙවීමෙන් බොහෝ දෙනෙකුට ඊටත් වඩා අහිමි වෙනවා. ගෙවීම නවත්වා උදව් ලබා ගන්න."
+      }
+    }
+  },
+  "ifItHappened": [
+    {
+      "en": "Stop paying. No \"fee\", \"tax\" or \"unlock deposit\" will release the money.",
+      "si": "ගෙවීම නවත්වන්න. කිසිම \"ගාස්තුවකින්\", \"බද්දකින්\" හෝ \"විවෘත කිරීමේ තැන්පතුවකින්\" මුදල් නිදහස් වෙන්නේ නැහැ."
+    },
+    {
+      "en": "Contact your bank on its official number. Tell them which accounts you paid into, and that a stranger has your account number.",
+      "si": "ඔබේ බැංකුවේ නිල අංකයෙන් සම්බන්ධ වෙන්න. ඔබ මුදල් ගෙවූ ගිණුම් මොනවාද, නොදන්නා කෙනෙකු ළඟ ඔබේ ගිණුම් අංකය ඇති බව කියන්න."
+    },
+    {
+      "en": "Report it to the police and to Sri Lanka CERT through their official websites. Save the chat, the payment receipts and the account numbers.",
+      "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT ආයතනයට ඔවුන්ගේ නිල වෙබ් අඩවි හරහා වාර්තා කරන්න. චැට් එක, ගෙවීම් රිසිට්පත් සහ ගිණුම් අංක සුරකින්න."
+    },
+    {
+      "en": "Be careful of anyone who offers to recover your money for a fee. That is often the same scam again.",
+      "si": "ගාස්තුවකට ඔබේ මුදල් ආපසු ලබා දෙන්නම් කියන ඕනෑම කෙනෙකු ගැන පරිස්සම් වන්න. බොහෝ විට ඒක ආයෙත් එම වංචාවම තමයි."
+    }
+  ]
+}
