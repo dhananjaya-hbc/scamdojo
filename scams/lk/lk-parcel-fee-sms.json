@@ -1,0 +1,250 @@
+{
+  "id": "lk-parcel-fee-sms",
+  "country": "lk",
+  "category": "delivery",
+  "channel": "sms",
+  "isScam": true,
+  "sources": [
+    {
+      "url": "https://www.sundaytimes.lk/240421/news/thousands-fall-prey-to-massive-sms-fraud-using-postal-dept-as-a-front-554749.html",
+      "title": "Thousands fall prey to massive SMS fraud using Postal Dept. as a front",
+      "publisher": "The Sunday Times (Sri Lanka)",
+      "date": "2024-04-21"
+    },
+    {
+      "url": "https://www.newswire.lk/wmvd",
+      "title": "Sri Lanka Post warns of phishing scam using fake websites",
+      "publisher": "Newswire",
+      "date": "2026-03-28"
+    },
+    {
+      "url": "https://srilanka.factcrescendo.com/english/?p=8476",
+      "title": "Beware of Imposter Text Messages Pretending to be DHL and Requesting Clearance Fee!",
+      "publisher": "Fact Crescendo Sri Lanka",
+      "date": "2023-09-28"
+    }
+  ],
+  "title": { "en": "A parcel is waiting", "si": "පාර්සලයක් බලාගෙන ඉන්නවා" },
+  "summary": {
+    "en": "A text message says a courier is holding a parcel for you.",
+    "si": "කුරියර් සමාගමක් ඔබට පාර්සලයක් තබාගෙන ඇති බව කෙටි පණිවිඩයක් කියනවා."
+  },
+  "sender": { "en": "KURULU-EXP", "si": "KURULU-EXP" },
+  "context": {
+    "en": "You have not ordered anything recently.",
+    "si": "ඔබ මෑතකදී කිසිවක් ඇණවුම් කර නැහැ."
+  },
+  "start": "sms",
+  "steps": [
+    {
+      "id": "sms",
+      "messages": [
+        {
+          "text": {
+            "en": "Kurulu Express: Your parcel LK48XX21 is on hold at our Colombo hub due to an unpaid customs fee of Rs. 99. Pay within 24 hours or it will be returned to sender: kurulu-express-lk.example/pay",
+            "si": "Kurulu Express: ඔබේ LK48XX21 පාර්සලය නොගෙවූ රු. 99ක රේගු ගාස්තුවක් නිසා අපගේ කොළඹ මධ්‍යස්ථානයේ රඳවා ඇත. පැය 24ක් ඇතුළත ගෙවන්න, නැතහොත් එය යවන්නාට ආපසු යවනු ලැබේ: kurulu-express-lk.example/pay"
+          },
+          "clues": ["notExpecting", "smallFee", "deadline", "oddLink"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "I'm not expecting a parcel. Delete it.", "si": "මම පාර්සලයක් බලාපොරොත්තු වෙන්නේ නැහැ. මකා දමන්න." },
+          "ending": "safe",
+          "feedback": {
+            "en": "Right. An unexpected parcel plus a fee plus a link is the classic pattern.",
+            "si": "හරි. බලාපොරොත්තු නොවූ පාර්සලයක්, ගාස්තුවක් සහ සබැඳියක් එකට එන එක සාමාන්‍ය වංචා රටාවයි."
+          }
+        },
+        {
+          "text": { "en": "It's only Rs. 99. Open the link.", "si": "රු. 99යි නේ. සබැඳිය විවෘත කරන්න." },
+          "next": "page",
+          "feedback": {
+            "en": "The small amount is the bait. The link is where the real danger starts.",
+            "si": "කුඩා මුදල ඇමක් පමණයි. සැබෑ අනතුර පටන් ගන්නේ සබැඳියෙන්."
+          }
+        },
+        {
+          "text": { "en": "Reply: \"Which parcel? Who sent it?\"", "si": "පිළිතුරු දෙන්න: \"මොන පාර්සලයද? කවුද එව්වේ?\"" },
+          "next": "reply",
+          "feedback": {
+            "en": "Replying tells the sender your number is active. It is safer not to reply at all.",
+            "si": "පිළිතුරු දීමෙන් ඔබේ අංකය ක්‍රියාත්මක බව යවන්නාට දැනගන්න ලැබෙනවා. කිසිසේත් පිළිතුරු නොදීම වඩා ආරක්ෂිතයි."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "messages": [
+        {
+          "text": {
+            "en": "Dear customer, it is a gift parcel from overseas. Sender details are confidential. Pay now to avoid return. Link valid for 2 hours only.",
+            "si": "හිතවත් පාරිභෝගිකය, මෙය විදේශයකින් එවූ තෑගි පාර්සලයකි. යවන්නාගේ විස්තර රහසිගතයි. ආපසු යැවීම වළක්වා ගැනීමට දැන්ම ගෙවන්න. සබැඳිය වලංගු වන්නේ පැය 2ක් පමණයි."
+          },
+          "clues": ["noDetails"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "No sender, no details, more pressure. Block the number.", "si": "යවන්නෙක් නැහැ, විස්තර නැහැ, තවත් පීඩනයක්. අංකය අවහිර කරන්න." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "A gift! Open the link.", "si": "තෑග්ගක්! සබැඳිය විවෘත කරන්න." },
+          "next": "page"
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "messages": [
+        {
+          "text": {
+            "en": "[Web page] KURULU EXPRESS · Parcel release. Pay customs fee Rs. 99.00. Enter your card number, expiry date and CVV to continue.",
+            "si": "[වෙබ් පිටුව] KURULU EXPRESS · පාර්සලය නිදහස් කිරීම. රේගු ගාස්තුව රු. 99.00 ගෙවන්න. ඉදිරියට යාමට ඔබේ කාඩ්පත් අංකය, කල් ඉකුත් වන දිනය සහ CVV ඇතුළත් කරන්න."
+          },
+          "clues": ["cardDetails"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "My full card details for Rs. 99? Close the page.", "si": "රු. 99කට මගේ සම්පූර්ණ කාඩ්පත් විස්තර? පිටුව වසා දමන්න." },
+          "ending": "risky",
+          "feedback": {
+            "en": "Good stop. Next time, don't open the link at all.",
+            "si": "හොඳට නැවැත්තුවා. ඊළඟ වතාවේ සබැඳිය විවෘත කරන්නවත් එපා."
+          }
+        },
+        {
+          "text": { "en": "Enter my card details.", "si": "මගේ කාඩ්පත් විස්තර ඇතුළත් කරන්න." },
+          "next": "otp",
+          "feedback": {
+            "en": "The fake page now has your card number, expiry date and CVV.",
+            "si": "දැන් ව්‍යාජ පිටුවට ඔබේ කාඩ්පත් අංකය, කල් ඉකුත් වන දිනය සහ CVV ලැබී ඇත."
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp",
+      "messages": [
+        {
+          "text": {
+            "en": "[Web page] Enter the one-time password (OTP) sent to your phone to confirm the Rs. 99 payment.",
+            "si": "[වෙබ් පිටුව] රු. 99 ගෙවීම තහවුරු කිරීමට ඔබේ දුරකථනයට එවූ එක් වරක මුරපදය (OTP) ඇතුළත් කරන්න."
+          }
+        },
+        {
+          "text": {
+            "en": "[SMS from your bank] Your OTP is 482913 for a payment of Rs. 48,500.00 at ONLINE-MERCH. Never share this code.",
+            "si": "[ඔබේ බැංකුවෙන් SMS] ONLINE-MERCH හි රු. 48,500.00 ගෙවීමක් සඳහා ඔබේ OTP අංකය 482913. මෙම අංකය කිසිවෙකුට ලබා නොදෙන්න."
+          },
+          "clues": ["otpMismatch"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "That OTP is for Rs. 48,500, not Rs. 99! Stop and call my bank.", "si": "ඒ OTP එක රු. 99ට නෙවෙයි, රු. 48,500ට! නවත්වලා මගේ බැංකුවට කතා කරන්න." },
+          "ending": "risky",
+          "feedback": {
+            "en": "Reading the OTP message saved you. Your card details are still exposed, so ask the bank to block the card.",
+            "si": "OTP පණිවිඩය කියවීම ඔබව බේරා ගත්තා. නමුත් ඔබේ කාඩ්පත් විස්තර තවමත් හෙළි වී ඇති නිසා කාඩ්පත අවහිර කරන්න බැංකුවෙන් ඉල්ලන්න."
+          }
+        },
+        {
+          "text": { "en": "Enter the OTP to finish.", "si": "අවසන් කිරීමට OTP අංකය ඇතුළත් කරන්න." },
+          "ending": "scammed"
+        }
+      ]
+    }
+  ],
+  "redFlags": {
+    "notExpecting": {
+      "title": { "en": "You weren't expecting a parcel", "si": "ඔබ පාර්සලයක් බලාපොරොත්තු වුණේ නැහැ" },
+      "explanation": {
+        "en": "Scam texts are sent to thousands of numbers at once, hoping some people happen to be waiting for a delivery.",
+        "si": "වංචනික පණිවිඩ එකවර දහස් ගණනක අංකවලට යවනවා. කවුරුහරි ඇත්තටම බෙදාහැරීමක් බලාපොරොත්තුවෙන් ඉන්නවා ඇති කියලා ඔවුන් හිතනවා."
+      }
+    },
+    "smallFee": {
+      "title": { "en": "A tiny fee", "si": "ඉතා කුඩා ගාස්තුවක්" },
+      "explanation": {
+        "en": "Rs. 99 feels too small to worry about. The real goal is your card details, which can be used for much bigger payments.",
+        "si": "රු. 99 කියන්නේ කරදර වෙන්න තරම් මුදලක් නොවෙයි වගේ දැනෙනවා. නමුත් සැබෑ ඉලක්කය ඔබේ කාඩ්පත් විස්තරයි. ඒවායෙන් ඊට වඩා බොහෝ විශාල ගෙවීම් කළ හැකියි."
+      }
+    },
+    "deadline": {
+      "title": { "en": "A short deadline", "si": "කෙටි කාල සීමාවක්" },
+      "explanation": {
+        "en": "\"Pay within 24 hours\" is there to rush you, so you act before you think or check.",
+        "si": "\"පැය 24ක් ඇතුළත ගෙවන්න\" කියන්නේ ඔබව ඉක්මන් කරන්න. එතකොට ඔබ හිතන්න හෝ පරීක්ෂා කරන්න කලින් ක්‍රියා කරනවා."
+      }
+    },
+    "oddLink": {
+      "title": { "en": "A strange link", "si": "අමුතු සබැඳියක්" },
+      "explanation": {
+        "en": "The link is not the courier's real website. Scammers use look-alike addresses with extra words like \"-lk\" or \"pay\". Type the official address yourself instead.",
+        "si": "මෙම සබැඳිය කුරියර් සමාගමේ සැබෑ වෙබ් අඩවිය නොවෙයි. වංචාකරුවන් \"-lk\" හෝ \"pay\" වැනි අමතර වචන සහිත සමාන ලිපින භාවිතා කරනවා. ඒ වෙනුවට නිල ලිපිනය ඔබම ටයිප් කරන්න."
+      }
+    },
+    "noDetails": {
+      "title": { "en": "No real details", "si": "සැබෑ විස්තර නැහැ" },
+      "explanation": {
+        "en": "A real courier can tell you who sent the parcel and where it came from. \"Confidential\" sender details are an excuse.",
+        "si": "සැබෑ කුරියර් සමාගමකට පාර්සලය එව්වේ කවුද, කොහෙන්ද කියලා කියන්න පුළුවන්. යවන්නාගේ විස්තර \"රහසිගතයි\" කියන්නේ නිදහසට කාරණයක් පමණයි."
+      }
+    },
+    "cardDetails": {
+      "title": { "en": "Full card details for a small fee", "si": "කුඩා ගාස්තුවකට සම්පූර්ණ කාඩ්පත් විස්තර" },
+      "explanation": {
+        "en": "Card number, expiry date and CVV together let someone make payments with your card. Never enter them on a page you reached from a text message.",
+        "si": "කාඩ්පත් අංකය, කල් ඉකුත් වන දිනය සහ CVV එකට තිබුණොත් ඔබේ කාඩ්පතෙන් ගෙවීම් කරන්න කෙනෙකුට පුළුවන්. කෙටි පණිවිඩයකින් ආපු පිටුවක ඒවා කවදාවත් ඇතුළත් කරන්න එපා."
+      }
+    },
+    "otpMismatch": {
+      "title": { "en": "The OTP is for a different amount", "si": "OTP එක වෙනත් මුදලකට" },
+      "explanation": {
+        "en": "Your bank's message shows the real payment: Rs. 48,500 to an unknown merchant, not Rs. 99. Always read the OTP message before using the code.",
+        "si": "ඔබේ බැංකුවේ පණිවිඩය සැබෑ ගෙවීම පෙන්වනවා: රු. 99 නොවෙයි, නොදන්නා වෙළෙන්දෙකුට රු. 48,500ක්. කේතය භාවිතා කරන්න කලින් සෑම විටම OTP පණිවිඩය කියවන්න."
+      }
+    }
+  },
+  "endings": {
+    "safe": {
+      "title": { "en": "No parcel, no problem", "si": "පාර්සලයක් නැහැ, ප්‍රශ්නයක් නැහැ" },
+      "text": {
+        "en": "You didn't open the link or share anything. If you are ever unsure about a delivery, check it on the courier's official website or app, typed in yourself.",
+        "si": "ඔබ සබැඳිය විවෘත කළේවත් කිසිවක් බෙදා ගත්තේවත් නැහැ. බෙදාහැරීමක් ගැන කවදා හරි සැකයක් තිබුණොත්, ඔබම ටයිප් කරන කුරියර් සමාගමේ නිල වෙබ් අඩවියෙන් හෝ ඇප් එකෙන් පරීක්ෂා කරන්න."
+      }
+    },
+    "risky": {
+      "title": { "en": "Close call", "si": "අවදානමට ළං වුණා" },
+      "text": {
+        "en": "You stopped in time, but you visited a scam page. If you typed any card details, call your bank on the number on the back of your card and ask them to block it.",
+        "si": "ඔබ වෙලාවට නැවැත්තුවා, නමුත් ඔබ වංචනික පිටුවකට ගියා. ඔබ කාඩ්පත් විස්තර කිසිවක් ටයිප් කළා නම්, කාඩ්පතේ පිටුපස ඇති අංකයෙන් බැංකුවට කතා කර එය අවහිර කරන්න කියන්න."
+      }
+    },
+    "scammed": {
+      "title": { "en": "Rs. 48,500 gone, not Rs. 99", "si": "රු. 99 නොවෙයි, රු. 48,500ක් නැති වුණා" },
+      "text": {
+        "en": "The OTP approved a large payment to the scammers. This happens to careful people too. Act fast: the steps below can limit the damage.",
+        "si": "OTP අංකය වංචාකරුවන්ට විශාල ගෙවීමක් අනුමත කළා. මෙය පරිස්සම් සහගත අයටත් සිදු වෙනවා. ඉක්මනින් ක්‍රියා කරන්න: පහත පියවරවලින් හානිය අඩු කර ගන්න පුළුවන්."
+      }
+    }
+  },
+  "ifItHappened": [
+    {
+      "en": "Call your bank straight away on the number printed on the back of your card. Ask them to block the card and dispute the payment.",
+      "si": "කාඩ්පතේ පිටුපස මුද්‍රණය කර ඇති අංකයෙන් වහාම ඔබේ බැංකුවට කතා කරන්න. කාඩ්පත අවහිර කර ගෙවීමට විරෝධය දක්වන්න කියන්න."
+    },
+    {
+      "en": "Do not share any more codes, even if someone calls saying they will help you get the money back.",
+      "si": "ඔබේ මුදල් ආපසු ලබා දීමට උදව් කරනවා කියා කවුරුහරි කතා කළත්, තවත් කිසිම කේතයක් බෙදා ගන්න එපා."
+    },
+    {
+      "en": "Report it to the police and to Sri Lanka CERT using the contact details on their official websites. Keep screenshots of the message and the link.",
+      "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT ආයතනයට ඔවුන්ගේ නිල වෙබ් අඩවිවල ඇති සම්බන්ධතා විස්තර භාවිතා කර වාර්තා කරන්න. පණිවිඩයේ සහ සබැඳියේ තිර රූ තබා ගන්න."
+    }
+  ]
+}
