@@ -99,6 +99,7 @@
           "clues": ["asksOtp"]
         },
         {
+          "note": true,
           "text": {
             "en": "[SMS] Ranwala Bank: 482913 is your OTP to ADD A NEW DEVICE to online banking. Do not share this code with anyone, including bank staff.",
             "si": "[SMS] Ranwala Bank: ඔන්ලයින් බැංකුකරණයට නව උපාංගයක් එක් කිරීමට ඔබේ OTP අංකය 482913. බැංකු කාර්ය මණ්ඩලය ඇතුළු කිසිවෙකුට මෙම අංකය ලබා නොදෙන්න."
@@ -153,6 +154,7 @@
           }
         },
         {
+          "note": true,
           "text": {
             "en": "[SMS] Ranwala Bank: 739105 is your OTP to approve a transfer of Rs. 185,000.00 to a new payee.",
             "si": "[SMS] Ranwala Bank: නව ලබන්නෙකුට රු. 185,000.00ක් මාරු කිරීම අනුමත කිරීමට ඔබේ OTP අංකය 739105."

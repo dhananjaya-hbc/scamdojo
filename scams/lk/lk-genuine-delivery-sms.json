@@ -51,6 +51,7 @@
       "id": "check",
       "messages": [
         {
+          "note": true,
           "text": {
             "en": "[Siri Shoes website, opened from your bookmark] Order SS-20XX: Paid. Shipped with Kurulu Express. Expected delivery: today.",
             "si": "[Siri Shoes වෙබ් අඩවිය, ඔබේ බුක්මාක් එකෙන් විවෘත කළා] ඇණවුම SS-20XX: ගෙවා ඇත. Kurulu Express හරහා යවා ඇත. බෙදාහැරීමට අපේක්ෂිත දිනය: අද."

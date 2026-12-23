@@ -100,6 +100,7 @@
       "id": "page",
       "messages": [
         {
+          "note": true,
           "text": {
             "en": "[Web page] KURULU EXPRESS · Parcel release. Pay customs fee Rs. 99.00. Enter your card number, expiry date and CVV to continue.",
             "si": "[වෙබ් පිටුව] KURULU EXPRESS · පාර්සලය නිදහස් කිරීම. රේගු ගාස්තුව රු. 99.00 ගෙවන්න. ඉදිරියට යාමට ඔබේ කාඩ්පත් අංකය, කල් ඉකුත් වන දිනය සහ CVV ඇතුළත් කරන්න."
@@ -130,12 +131,14 @@
       "id": "otp",
       "messages": [
         {
+          "note": true,
           "text": {
             "en": "[Web page] Enter the one-time password (OTP) sent to your phone to confirm the Rs. 99 payment.",
             "si": "[වෙබ් පිටුව] රු. 99 ගෙවීම තහවුරු කිරීමට ඔබේ දුරකථනයට එවූ එක් වරක මුරපදය (OTP) ඇතුළත් කරන්න."
           }
         },
         {
+          "note": true,
           "text": {
             "en": "[SMS from your bank] Your OTP is 482913 for a payment of Rs. 48,500.00 at ONLINE-MERCH. Never share this code.",
             "si": "[ඔබේ බැංකුවෙන් SMS] ONLINE-MERCH හි රු. 48,500.00 ගෙවීමක් සඳහා ඔබේ OTP අංකය 482913. මෙම අංකය කිසිවෙකුට ලබා නොදෙන්න."
