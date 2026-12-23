@@ -1,0 +1,158 @@
+import { useEffect, useRef, useState } from 'react';
+import { chooseReply, currentReplies, getStep, startGame, type GameState } from '../engine/game';
+import type { EndingKind, Scam } from '../engine/types';
+import { format } from '../i18n/strings';
+import { EndingScreen } from './EndingScreen';
+import { useI18n } from './i18n';
+import { Replay } from './Replay';
+import { useReducedMotion } from './useReducedMotion';
+
+/** Time the "typing…" indicator shows before each incoming message. */
+export const TYPING_DELAY_MS = 900;
+
+const CHANNEL_ICON: Record<Scam['channel'], string> = { sms: '✉️', chat: '💬', call: '📞' };
+
+interface Props {
+  scam: Scam;
+  onFinish: (ending: EndingKind) => void;
+  onExit: () => void;
+}
+
+type View = 'chat' | 'replay';
+
+export function Game({ scam, onFinish, onExit }: Props) {
+  const { t, tx } = useI18n();
+  const reduced = useReducedMotion();
+  const [state, setState] = useState<GameState>(() => startGame(scam));
+  // How many transcript entries are visible; the rest are still "typing".
+  const [shown, setShown] = useState(0);
+  const [view, setView] = useState<View>('chat');
+  const repliesRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const choseByKeyboard = useRef(false);
+
+  const pending = state.transcript[shown];
+  const revealing = shown < state.transcript.length;
+  const finished = !!state.ending && !revealing;
+
+  // Reveal the transcript one entry at a time.
+  useEffect(() => {
+    if (!pending) return;
+    const delay = pending.from === 'me' || reduced ? 0 : TYPING_DELAY_MS;
+    const id = window.setTimeout(() => setShown((n) => n + 1), delay);
+    return () => window.clearTimeout(id);
+  }, [pending, reduced]);
+
+  // Report each ending once, whatever onFinish's identity.
+  const onFinishRef = useRef(onFinish);
+  onFinishRef.current = onFinish;
+  useEffect(() => {
+    if (finished) onFinishRef.current(state.ending!);
+  }, [finished, state.ending]);
+
+  // Keep the newest message in view.
+  useEffect(() => {
+    endRef.current?.scrollIntoView?.({ block: 'end', behavior: reduced ? 'auto' : 'smooth' });
+  }, [shown, reduced]);
+
+  // Keyboard users keep their place: focus the first new reply.
+  useEffect(() => {
+    if (!revealing && !state.ending && choseByKeyboard.current) {
+      repliesRef.current?.querySelector('button')?.focus();
+    }
+  }, [revealing, state.ending]);
+
+  const restart = () => {
+    setState(startGame(scam));
+    setShown(0);
+    setView('chat');
+  };
+
+  const choose = (index: number, byKeyboard: boolean) => {
+    choseByKeyboard.current = byKeyboard;
+    setState((s) => chooseReply(scam, s, index));
+  };
+
+  const sender = tx(scam.sender);
+  const isCall = scam.channel === 'call';
+
+  if (finished && view === 'replay') {
+    return <Replay scam={scam} state={state} onBack={() => setView('chat')} onRestart={restart} />;
+  }
+  if (finished) {
+    return (
+      <EndingScreen
+        scam={scam}
+        state={state}
+        onReplay={() => setView('replay')}
+        onRestart={restart}
+        onExit={onExit}
+      />
+    );
+  }
+
+  const replies = revealing ? [] : currentReplies(scam, state);
+
+  return (
+    <section className={`phone phone--${scam.channel}`} aria-labelledby="chat-title">
+      <header className="phone__header">
+        <span className="phone__icon" aria-hidden="true">
+          {CHANNEL_ICON[scam.channel]}
+        </span>
+        <div>
+          <h1 id="chat-title" className="phone__name">
+            {sender}
+          </h1>
+          <p className="phone__channel">{t.channel[scam.channel]}</p>
+        </div>
+        <button type="button" className="btn btn--ghost phone__restart" onClick={restart}>
+          {t.restart}
+        </button>
+      </header>
+
+      <div className="phone__log" role="log" aria-label={format(t.conversation, { name: sender })}>
+        {state.transcript.slice(0, shown).map((entry, i) => {
+          const step = getStep(scam, entry.stepId);
+          if (entry.from === 'them') {
+            return (
+              <div key={i} className="bubble bubble--them">
+                {isCall && <span className="bubble__speaker">{t.caller}: </span>}
+                {tx(step.messages[entry.messageIndex].text)}
+              </div>
+            );
+          }
+          return (
+            <div key={i} className="bubble bubble--me">
+              <span className="visually-hidden">{t.you}: </span>
+              {tx(step.replies[entry.replyIndex].text)}
+            </div>
+          );
+        })}
+        {revealing && pending?.from === 'them' && !reduced && (
+          <div className="typing" role="status">
+            <span className="typing__dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="visually-hidden">{format(isCall ? t.speaking : t.typing, { name: sender })}</span>
+          </div>
+        )}
+        <div ref={endRef} />
+      </div>
+
+      <div className="phone__replies" ref={repliesRef} role="group" aria-label={t.chooseReply}>
+        {replies.map((reply, i) => (
+          <button
+            key={`${state.stepId}-${i}`}
+            type="button"
+            className="btn btn--reply"
+            onClick={(e) => choose(i, e.detail === 0)}
+          >
+            {tx(reply.text)}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
