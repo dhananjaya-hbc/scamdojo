@@ -1,0 +1,41 @@
+/** English UI strings. Other languages must provide every key (TypeScript checks this). */
+export const en = {
+  appName: 'ScamDojo',
+  tagline: 'Practise on fake scams. Spot the real ones.',
+  language: 'Language',
+  skipToContent: 'Skip to content',
+  channel: { sms: 'Text message', chat: 'Chat message', call: 'Phone call' },
+  typing: '{name} is typing…',
+  speaking: '{name} is speaking…',
+  caller: 'Caller',
+  you: 'You',
+  chooseReply: 'Choose your reply',
+  conversation: 'Conversation with {name}',
+  restart: 'Restart',
+  allScenarios: 'All scenarios',
+  ending: {
+    safe: 'You stayed safe',
+    risky: 'Close call',
+    scammed: 'You got scammed',
+    overcautious: 'Too cautious',
+  },
+  verdictScam: 'This was a scam.',
+  verdictGenuine: 'This message was genuine.',
+  seeReplay: 'Replay with red flags',
+  backToResult: 'Back to result',
+  replayTitle: 'Replay: what to notice',
+  replayIntro: 'Marked messages contain a warning sign or a safe sign. Read the explanation under each one.',
+  redFlag: 'Red flag',
+  safeSign: 'Safe sign',
+  yourChoice: 'Your choice',
+  redFlagsHere: 'Red flags in this scenario',
+  safeSignsHere: 'Signs it was genuine',
+  ifItHappened: 'If this happened to you',
+  whySafe: 'Why this one was safe',
+  sources: 'Proof this scam really happens',
+  opensInNewTab: '(opens in a new tab)',
+  notFound: 'Scenario not found.',
+};
+
+type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };
+export type UiStrings = Widen<typeof en>;
