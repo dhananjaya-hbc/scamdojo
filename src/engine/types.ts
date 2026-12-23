@@ -72,6 +72,8 @@ export interface Scam {
   summary: LocalizedText;
   /** Display name of the other side (invented). */
   sender: LocalizedText;
+  /** Optional situation shown before the chat, e.g. "You ordered shoes online last week." */
+  context?: LocalizedText;
   start: string;
   steps: Step[];
   redFlags: Record<string, Clue>;

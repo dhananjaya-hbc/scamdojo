@@ -82,6 +82,7 @@ main:focus { outline: none; }
 .phone__name { font-size: 1.05rem; margin: 0; }
 .phone__channel { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .phone__restart { margin-left: auto; }
+.phone__context { margin: 0; padding: 0.55rem 0.8rem; background: var(--warn-bg); font-size: 0.92rem; }
 .phone__log { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem; overflow-y: auto; }
 .phone__replies { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem; background: var(--surface); border-top: 1px solid var(--line); min-height: 4rem; }
 .btn--reply { text-align: left; border-radius: var(--radius); }

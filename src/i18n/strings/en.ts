@@ -8,6 +8,7 @@ export const en = {
   typing: '{name} is typing…',
   speaking: '{name} is speaking…',
   caller: 'Caller',
+  situation: 'Situation',
   you: 'You',
   chooseReply: 'Choose your reply',
   conversation: 'Conversation with {name}',

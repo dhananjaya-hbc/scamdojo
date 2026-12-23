@@ -76,6 +76,12 @@ describe('validateScam', () => {
     expect(codes(g)).toContain('bad-source');
   });
 
+  it('checks translations of the optional context', () => {
+    const g = genuine();
+    expect(validateScam({ ...g, context: t('You ordered a parcel.') })).toEqual([]);
+    expect(codes({ ...g, context: { en: 'Only English' } })).toContain('missing-translation');
+  });
+
   it('rejects non-objects', () => {
     expect(codes(null)).toEqual(['schema']);
   });

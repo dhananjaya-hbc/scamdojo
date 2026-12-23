@@ -10,6 +10,7 @@ export const si: UiStrings = {
   typing: '{name} ටයිප් කරමින්…',
   speaking: '{name} කතා කරමින්…',
   caller: 'අමතන්නා',
+  situation: 'තත්ත්වය',
   you: 'ඔබ',
   chooseReply: 'ඔබේ පිළිතුර තෝරන්න',
   conversation: '{name} සමඟ සංවාදය',

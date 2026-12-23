@@ -110,6 +110,12 @@ export function Game({ scam, onFinish, onExit }: Props) {
         </button>
       </header>
 
+      {scam.context && (
+        <p className="phone__context">
+          <strong>{t.situation}: </strong>
+          {tx(scam.context)}
+        </p>
+      )}
       <div className="phone__log" role="log" aria-label={format(t.conversation, { name: sender })}>
         {state.transcript.slice(0, shown).map((entry, i) => {
           const step = getStep(scam, entry.stepId);

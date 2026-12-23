@@ -101,6 +101,7 @@ export function validateScam(data: unknown, ctx: ValidateContext = {}): Issue[] 
   checkText(data.title, 'title');
   checkText(data.summary, 'summary');
   checkText(data.sender, 'sender');
+  checkText(data.context, 'context', false);
 
   // ---- sources -------------------------------------------------------------
   if (!Array.isArray(data.sources)) {
