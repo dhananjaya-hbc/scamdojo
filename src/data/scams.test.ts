@@ -25,3 +25,8 @@ describe.each(SCAMS.map((s) => [s.id, s] as const))('%s', (_id, scam) => {
   });
 });
 
+
+it('mixes scams with genuine messages, so distrusting everything is not always right', () => {
+  expect(SCAMS.some((s) => s.isScam)).toBe(true);
+  expect(SCAMS.some((s) => !s.isScam)).toBe(true);
+});

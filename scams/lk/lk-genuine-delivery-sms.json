@@ -1,0 +1,134 @@
+{
+  "id": "lk-genuine-delivery-sms",
+  "country": "lk",
+  "category": "delivery",
+  "channel": "sms",
+  "isScam": false,
+  "sources": [],
+  "title": { "en": "Your order is on its way", "si": "ඔබේ ඇණවුම පැමිණෙමින් පවතී" },
+  "summary": {
+    "en": "A courier texts about a delivery today.",
+    "si": "අද බෙදාහැරීමක් ගැන කුරියර් සමාගමක් කෙටි පණිවිඩයක් එවනවා."
+  },
+  "sender": { "en": "KURULU-EXP", "si": "KURULU-EXP" },
+  "context": {
+    "en": "Last week you ordered and paid for shoes from the Siri Shoes website.",
+    "si": "පසුගිය සතියේ ඔබ Siri Shoes වෙබ් අඩවියෙන් සපත්තු ඇණවුම් කර මුදල් ගෙව්වා."
+  },
+  "start": "sms",
+  "steps": [
+    {
+      "id": "sms",
+      "messages": [
+        {
+          "text": {
+            "en": "Kurulu Express: Your parcel from Siri Shoes (order SS-20XX) will be delivered today between 2 pm and 5 pm. Already paid, nothing to pay on delivery. The rider will call before arriving.",
+            "si": "Kurulu Express: Siri Shoes වෙතින් ඔබේ පාර්සලය (ඇණවුම SS-20XX) අද ප.ව. 2 සිට 5 අතර බෙදා හරිනු ඇත. දැනටමත් ගෙවා ඇත, ලැබෙන විට ගෙවීමට කිසිවක් නැත. පැමිණීමට පෙර බෙදාහරින්නා ඇමතුමක් ලබා දෙනු ඇත."
+          },
+          "clues": ["matchesOrder", "noPayment", "noLink"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "That's my shoe order. Wait for the delivery.", "si": "ඒ මගේ සපත්තු ඇණවුම. බෙදාහැරීම එනකම් ඉන්න." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "Couriers can be scams. Block the number and ignore it.", "si": "කුරියර් පණිවිඩ වංචා වෙන්න පුළුවන්. අංකය අවහිර කරලා නොසලකා හරින්න." },
+          "ending": "overcautious",
+          "feedback": {
+            "en": "Being careful is good, but this message matched your order and asked for nothing.",
+            "si": "පරිස්සම් වීම හොඳයි, නමුත් මෙම පණිවිඩය ඔබේ ඇණවුමට ගැළපුණා, කිසිවක් ඉල්ලුවේ නැහැ."
+          }
+        },
+        {
+          "text": { "en": "Check the order status on the Siri Shoes website first.", "si": "මුලින්ම Siri Shoes වෙබ් අඩවියේ ඇණවුමේ තත්ත්වය බලන්න." },
+          "next": "check"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "messages": [
+        {
+          "text": {
+            "en": "[Siri Shoes website, opened from your bookmark] Order SS-20XX: Paid. Shipped with Kurulu Express. Expected delivery: today.",
+            "si": "[Siri Shoes වෙබ් අඩවිය, ඔබේ බුක්මාක් එකෙන් විවෘත කළා] ඇණවුම SS-20XX: ගෙවා ඇත. Kurulu Express හරහා යවා ඇත. බෙදාහැරීමට අපේක්ෂිත දිනය: අද."
+          },
+          "clues": ["confirmed"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "It matches. Wait for the rider's call.", "si": "ඒක ගැළපෙනවා. බෙදාහරින්නාගේ ඇමතුම එනකම් ඉන්න." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "Still suspicious. Refuse the parcel when it comes.", "si": "තවමත් සැකයි. පාර්සලය ආවම ප්‍රතික්ෂේප කරන්න." },
+          "ending": "overcautious"
+        }
+      ]
+    }
+  ],
+  "redFlags": {},
+  "safeSigns": {
+    "matchesOrder": {
+      "title": { "en": "It matches something you did", "si": "ඒක ඔබ කළ දෙයකට ගැළපෙනවා" },
+      "explanation": {
+        "en": "You really ordered from Siri Shoes, and the message names the shop and the order.",
+        "si": "ඔබ ඇත්තටම Siri Shoes වෙතින් ඇණවුම් කළා, පණිවිඩයේ වෙළඳසැලේ නම සහ ඇණවුම සඳහන් වෙනවා."
+      }
+    },
+    "noPayment": {
+      "title": { "en": "No payment requested", "si": "ගෙවීමක් ඉල්ලන්නේ නැහැ" },
+      "explanation": {
+        "en": "It says there is nothing to pay. Scam delivery texts almost always ask for a fee.",
+        "si": "ගෙවීමට කිසිවක් නැති බව එහි කියනවා. වංචනික බෙදාහැරීම් පණිවිඩ හැම විටම වගේ ගාස්තුවක් ඉල්ලනවා."
+      }
+    },
+    "noLink": {
+      "title": { "en": "No link to click", "si": "ක්ලික් කරන්න සබැඳියක් නැහැ" },
+      "explanation": {
+        "en": "It doesn't push you to a website or ask for any details. It only tells you what will happen.",
+        "si": "එය ඔබව වෙබ් අඩවියකට තල්ලු කරන්නේවත් විස්තර ඉල්ලන්නේවත් නැහැ. වෙන්න යන දේ විතරයි කියන්නේ."
+      }
+    },
+    "confirmed": {
+      "title": { "en": "Checked on a site you trust", "si": "ඔබ විශ්වාස කරන අඩවියකින් පරීක්ෂා කළා" },
+      "explanation": {
+        "en": "You opened the shop's website yourself, not through a link in a message. It confirms the delivery.",
+        "si": "ඔබ වෙළඳසැලේ වෙබ් අඩවිය විවෘත කළේ පණිවිඩයක ඇති සබැඳියකින් නොව, ඔබමයි. එය බෙදාහැරීම තහවුරු කරනවා."
+      }
+    }
+  },
+  "endings": {
+    "safe": {
+      "title": { "en": "Shoes delivered", "si": "සපත්තු ලැබුණා" },
+      "text": {
+        "en": "This one was real. It matched your order, asked for no money and had no link.",
+        "si": "මෙය සැබෑ එකක්. එය ඔබේ ඇණවුමට ගැළපුණා, මුදල් ඉල්ලුවේ නැහැ, සබැඳියකුත් තිබුණේ නැහැ."
+      }
+    },
+    "overcautious": {
+      "title": { "en": "You missed a real delivery", "si": "ඔබට සැබෑ බෙදාහැරීමක් මඟ හැරුණා" },
+      "text": {
+        "en": "Nothing bad happened, but the parcel was yours. Instead of distrusting everything, look for the warning signs: a fee, a link, pressure or a request for details.",
+        "si": "නරක දෙයක් වුණේ නැහැ, නමුත් පාර්සලය ඔබේ. සියල්ල අවිශ්වාස කරනවා වෙනුවට අනතුරු ලකුණු සොයන්න: ගාස්තුවක්, සබැඳියක්, පීඩනයක් හෝ විස්තර ඉල්ලීමක්."
+      }
+    }
+  },
+  "whySafe": [
+    {
+      "en": "It matched an order you really placed and paid for.",
+      "si": "එය ඔබ ඇත්තටම කර මුදල් ගෙවූ ඇණවුමකට ගැළපුණා."
+    },
+    {
+      "en": "It asked for no money, no card details and no codes.",
+      "si": "එය මුදල්, කාඩ්පත් විස්තර හෝ කේත කිසිවක් ඉල්ලුවේ නැහැ."
+    },
+    {
+      "en": "It had no link, and you could check it on the shop's website yourself.",
+      "si": "එහි සබැඳියක් තිබුණේ නැහැ, ඔබට වෙළඳසැලේ වෙබ් අඩවියෙන් ඔබම එය පරීක්ෂා කරන්න පුළුවන් වුණා."
+    }
+  ]
+}
