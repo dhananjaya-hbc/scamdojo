@@ -36,6 +36,28 @@ export const en = {
   sources: 'Proof this scam really happens',
   opensInNewTab: '(opens in a new tab)',
   notFound: 'Scenario not found.',
+  homeIntro:
+    'Some of these messages are scams. Some are real. Play each chat, choose your replies, then see which warning signs you spotted or missed.',
+  startPlaying: 'Start playing',
+  continuePlaying: 'Continue',
+  progress: 'You have played {played} of {total}.',
+  scenarios: 'Scenarios',
+  seeScore: 'See your score',
+  nextScenario: 'Next scenario',
+  privacy: 'Everything stays on your device. No accounts, no tracking, and the game never asks for your personal details.',
+  licence: 'Open source. Code: MIT licence. Scam content: CC BY 4.0.',
+  scoreTitle: 'Your score',
+  scoreLine: 'You handled {good} of {played} scenarios safely.',
+  scoreAll: 'Excellent. You spotted the scams and trusted the genuine messages.',
+  scoreSome: 'Good start. Replay the ones you missed and look at the red flags again.',
+  scoreNone: 'These are hard. Use the replays to learn the warning signs, then try again.',
+  scoreUnplayed: 'Not played yet',
+  scoreEmpty: 'You have not finished any scenarios yet.',
+  share: 'Share ScamDojo',
+  shareText: 'Practise on fake scams. Spot the real ones.',
+  linkCopied: 'Link copied.',
+  copyThisLink: 'Copy this link:',
+  playAgain: 'Clear results and play again',
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

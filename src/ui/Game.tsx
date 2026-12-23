@@ -16,11 +16,13 @@ interface Props {
   scam: Scam;
   onFinish: (ending: EndingKind) => void;
   onExit: () => void;
+  /** Link shown on the ending screen: next scenario or the score page. */
+  next?: { href: string; label: string };
 }
 
 type View = 'chat' | 'replay';
 
-export function Game({ scam, onFinish, onExit }: Props) {
+export function Game({ scam, onFinish, onExit, next }: Props) {
   const { t, tx } = useI18n();
   const reduced = useReducedMotion();
   const [state, setState] = useState<GameState>(() => startGame(scam));
@@ -87,6 +89,7 @@ export function Game({ scam, onFinish, onExit }: Props) {
         onReplay={() => setView('replay')}
         onRestart={restart}
         onExit={onExit}
+        next={next}
       />
     );
   }

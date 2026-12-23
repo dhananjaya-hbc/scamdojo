@@ -9,11 +9,12 @@ interface Props {
   onReplay: () => void;
   onRestart: () => void;
   onExit: () => void;
+  next?: { href: string; label: string };
 }
 
 const ENDING_ICON = { safe: '🛡️', risky: '⚠️', scammed: '💸', overcautious: '🤔' } as const;
 
-export function EndingScreen({ scam, state, onReplay, onRestart, onExit }: Props) {
+export function EndingScreen({ scam, state, onReplay, onRestart, onExit, next }: Props) {
   const { t, tx } = useI18n();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const kind = state.ending!;
@@ -41,6 +42,11 @@ export function EndingScreen({ scam, state, onReplay, onRestart, onExit }: Props
         <button type="button" className="btn btn--primary" onClick={onReplay}>
           {t.seeReplay}
         </button>
+        {next && (
+          <a className="btn" href={next.href}>
+            {next.label}
+          </a>
+        )}
         <button type="button" className="btn" onClick={onRestart}>
           {t.restart}
         </button>

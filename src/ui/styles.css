@@ -132,6 +132,27 @@ main:focus { outline: none; }
 .replay__feedback { margin: 0; max-width: 85%; font-size: 0.92rem; color: var(--muted); text-align: right; }
 
 /* ---- home ---- */
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.hero { padding: 0.5rem 0 0.25rem; }
+.hero__progress { color: var(--muted); }
+.site-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.card__result--risky, .card__result--overcautious { background: var(--warn-bg) !important; color: #6b4a00 !important; }
+.card__result--scammed { background: var(--red-bg) !important; color: var(--red) !important; }
+
+/* ---- score ---- */
+.score { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.1rem; border: 1px solid var(--line); }
+.score__big { font-size: 1.25rem; font-weight: 700; }
+.score__list { list-style: none; padding: 0; display: grid; gap: 0.4rem; margin: 1rem 0; }
+.score__list li { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.score__result { font-weight: 600; }
+.score__result--safe { color: var(--safe); }
+.score__result--scammed { color: var(--red); }
+.score__result--risky, .score__result--overcautious { color: #6b4a00; }
+.score__result--none { color: var(--muted); }
+.share { margin: 1rem 0; }
+.share__manual { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
+.share__manual input { font: inherit; padding: 0.5rem; border: 2px solid var(--line); border-radius: 8px; width: 100%; }
+
 .cards { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
 .card {
   display: grid; gap: 0.2rem; padding: 0.9rem 1rem; border-radius: var(--radius); background: var(--surface);

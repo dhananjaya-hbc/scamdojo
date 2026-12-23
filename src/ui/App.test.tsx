@@ -28,4 +28,31 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'යවන්න' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('si');
   });
+
+  it('goes from home to a scenario, then to the score page, and shares', async () => {
+    const user = userEvent.setup();
+    renderWithI18n(<App scams={[scam]} />);
+
+    await user.click(screen.getByRole('link', { name: 'Start playing' }));
+    await user.click(await screen.findByRole('button', { name: 'Ignore' }));
+    expect(await screen.findByRole('heading', { name: 'Safe' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: 'See your score' }));
+    expect(await screen.findByText('You handled 1 of 1 scenarios safely.')).toBeInTheDocument();
+    expect(screen.getByText('You stayed safe')).toBeInTheDocument();
+
+    // No share sheet and a blocked clipboard: the link is shown to copy by hand.
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: () => Promise.reject(new Error('denied')) },
+      configurable: true,
+    });
+    await user.click(screen.getByRole('button', { name: 'Share ScamDojo' }));
+    expect(await screen.findByRole('textbox', { name: 'Copy this link:' })).toHaveValue(
+      `${location.origin}${location.pathname}`,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Clear results and play again' }));
+    expect(screen.getByText('You have not finished any scenarios yet.')).toBeInTheDocument();
+  });
 });
