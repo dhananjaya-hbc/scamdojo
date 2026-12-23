@@ -65,7 +65,7 @@ export interface ReplayClue extends Clue {
 }
 
 export type ReplayEntry =
-  | { from: 'them'; text: LocalizedText; clues: ReplayClue[] }
+  | { from: 'them'; text: LocalizedText; note: boolean; clues: ReplayClue[] }
   | { from: 'me'; text: LocalizedText; feedback?: LocalizedText };
 
 export function findClue(scam: Scam, id: string): ReplayClue | undefined {
@@ -81,7 +81,7 @@ export function buildReplay(scam: Scam, state: GameState): ReplayEntry[] {
     if (entry.from === 'them') {
       const message = step.messages[entry.messageIndex];
       const clues = (message.clues ?? []).map((id) => findClue(scam, id)).filter((c): c is ReplayClue => !!c);
-      return { from: 'them', text: message.text, clues };
+      return { from: 'them', text: message.text, note: !!message.note, clues };
     }
     const reply = step.replies[entry.replyIndex];
     return { from: 'me', text: reply.text, feedback: reply.feedback };

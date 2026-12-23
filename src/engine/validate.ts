@@ -221,6 +221,7 @@ export function validateScam(data: unknown, ctx: ValidateContext = {}): Issue[] 
           const mp = `${p}.messages[${j}]`;
           if (!isObj(m)) return add('schema', mp, 'Each message needs text.');
           checkText(m.text, `${mp}.text`);
+          if (m.note !== undefined && typeof m.note !== 'boolean') add('schema', `${mp}.note`, 'note must be true or false.');
           if (m.clues !== undefined) {
             if (!Array.isArray(m.clues)) return add('schema', `${mp}.clues`, 'clues must be a list of ids.');
             for (const c of m.clues) {

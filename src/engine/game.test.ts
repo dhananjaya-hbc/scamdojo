@@ -44,7 +44,7 @@ describe('game engine', () => {
   it('builds a replay with red flags attached to messages', () => {
     const s = chooseReply(scam, startGame(scam), 0);
     const replay = buildReplay(scam, s);
-    expect(replay[0]).toMatchObject({ from: 'them', clues: [{ id: 'urgent', kind: 'red' }] });
+    expect(replay[0]).toMatchObject({ from: 'them', note: false, clues: [{ id: 'urgent', kind: 'red' }] });
     expect(replay[1]).toMatchObject({ from: 'me' });
     expect(cluesSeen(scam, s).map((c) => c.id)).toEqual(['urgent']);
   });

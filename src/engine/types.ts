@@ -32,6 +32,11 @@ export interface Clue {
 
 export interface Message {
   text: LocalizedText;
+  /**
+   * true for something the player sees that is not said by the sender,
+   * e.g. a web page or an SMS that arrives during a call.
+   */
+  note?: boolean;
   /** Ids from `redFlags` or `safeSigns` that this message shows. */
   clues?: string[];
 }

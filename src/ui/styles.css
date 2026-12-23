@@ -96,6 +96,8 @@ main:focus { outline: none; }
 .bubble--me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 4px; }
 .phone--call .bubble--them { background: #2e3d49; color: #f2f5f7; }
 .bubble__speaker { font-weight: 700; }
+.bubble--note { align-self: center; max-width: 92%; background: var(--warn-bg); color: var(--ink); border: 1px dashed #8a6d1f; font-size: 0.95rem; }
+.phone--call .bubble--note { background: var(--warn-bg); color: var(--ink); }
 .bubble--flagged { border: 3px solid var(--red); }
 .bubble--safe { border: 3px solid var(--safe); }
 

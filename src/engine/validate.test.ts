@@ -86,6 +86,14 @@ describe('validateScam', () => {
     expect(codes({ ...g, context: { en: 'Only English' } })).toContain('missing-translation');
   });
 
+  it('accepts boolean note flags only', () => {
+    const g = genuine();
+    (g.steps[0].messages[0] as { note?: unknown }).note = true;
+    expect(validateScam(g)).toEqual([]);
+    (g.steps[0].messages[0] as { note?: unknown }).note = 'yes';
+    expect(codes(g)).toContain('schema');
+  });
+
   it('rejects non-objects', () => {
     expect(codes(null)).toEqual(['schema']);
   });

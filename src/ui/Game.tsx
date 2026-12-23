@@ -123,10 +123,11 @@ export function Game({ scam, onFinish, onExit, next }: Props) {
         {state.transcript.slice(0, shown).map((entry, i) => {
           const step = getStep(scam, entry.stepId);
           if (entry.from === 'them') {
+            const message = step.messages[entry.messageIndex];
             return (
-              <div key={i} className="bubble bubble--them">
-                {isCall && <span className="bubble__speaker">{t.caller}: </span>}
-                {tx(step.messages[entry.messageIndex].text)}
+              <div key={i} className={message.note ? 'bubble bubble--note' : 'bubble bubble--them'}>
+                {isCall && !message.note && <span className="bubble__speaker">{t.caller}: </span>}
+                {tx(message.text)}
               </div>
             );
           }

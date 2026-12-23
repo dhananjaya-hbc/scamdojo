@@ -67,4 +67,22 @@ describe('Game with reduced motion', () => {
     await user.keyboard('{Enter}');
     expect(await screen.findByRole('button', { name: 'Stop' })).toHaveFocus();
   });
+
+  it('labels speech in calls with "Caller" but not notes such as an SMS', async () => {
+    const call: Scam = {
+      ...scam,
+      channel: 'call',
+      steps: scam.steps.map((st, i) =>
+        i === 0
+          ? { ...st, messages: [...st.messages, { text: { en: '[SMS] Your code is 1234', si: '[SMS] කේතය 1234' }, note: true }] }
+          : st,
+      ),
+    };
+    renderWithI18n(<Game scam={call} onFinish={() => {}} onExit={() => {}} />);
+    const speech = await screen.findByText(/Pay now at testco.example/);
+    expect(speech).toHaveTextContent(/^Caller:/);
+    const note = await screen.findByText('[SMS] Your code is 1234');
+    expect(note).toHaveClass('bubble--note');
+    expect(note).not.toHaveTextContent('Caller');
+  });
 });

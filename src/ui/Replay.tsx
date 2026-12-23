@@ -42,8 +42,10 @@ export function Replay({ scam, state, onBack, onRestart }: Props) {
           const hasRed = entry.clues.some((c) => c.kind === 'red');
           return (
             <li key={i} className="replay__item">
-              <div className={`bubble bubble--them${marked ? (hasRed ? ' bubble--flagged' : ' bubble--safe') : ''}`}>
-                {isCall && <span className="bubble__speaker">{t.caller}: </span>}
+              <div
+                className={`bubble ${entry.note ? 'bubble--note' : 'bubble--them'}${marked ? (hasRed ? ' bubble--flagged' : ' bubble--safe') : ''}`}
+              >
+                {isCall && !entry.note && <span className="bubble__speaker">{t.caller}: </span>}
                 {tx(entry.text)}
               </div>
               {entry.clues.map((clue) => (
