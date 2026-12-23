@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Source for public/social-preview.png (1200×630). Re-render with a headless
+     browser at that size if the tagline or design changes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Sinhala', sans-serif;
+    background: #0b5c4b; color: #fff; display: flex; align-items: center; gap: 64px; padding: 0 80px; box-sizing: border-box;
+  }
+  .text { flex: 1; }
+  .brand { display: flex; align-items: center; gap: 20px; font-size: 64px; font-weight: 800; letter-spacing: -1px; }
+  .brand svg { width: 84px; height: 84px; }
+  h1 { font-size: 52px; line-height: 1.15; margin: 28px 0 18px; font-weight: 700; }
+  p { font-size: 28px; margin: 0; opacity: 0.92; }
+  .si { margin-top: 14px; font-size: 26px; }
+  .phone { width: 330px; background: #ece5dd; border-radius: 28px; padding: 22px 18px; display: grid; gap: 12px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.3); }
+  .b { padding: 12px 14px; border-radius: 16px; font-size: 19px; line-height: 1.35; color: #1d1f24; }
+  .them { background: #fff; border-bottom-left-radius: 4px; justify-self: start; }
+  .me { background: #d8f0e6; border-bottom-right-radius: 4px; justify-self: end; }
+  .flag { background: #fdecea; border-left: 6px solid #a4161a; border-radius: 10px; padding: 10px 12px; font-size: 17px; color: #1d1f24; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M32 10 50 17v13c0 12-8 20-18 24-10-4-18-12-18-24V17z" fill="#0b5c4b"/><path d="m23 32 6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ScamDojo
+    </div>
+    <h1>Practise on fake scams.<br />Spot the real ones.</h1>
+    <p>Play realistic scam chats. Learn the warning signs.</p>
+    <p class="si" lang="si">ව්‍යාජ වංචා සමඟ පුහුණු වන්න. සැබෑ ඒවා හඳුනා ගන්න.</p>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="b them">Your parcel is on hold. Pay Rs. 99 within 24 hours: parcel-fee.example</div>
+    <div class="b me">I'm not expecting a parcel. Delete it.</div>
+    <div class="flag"><strong>🚩 Red flag:</strong> a tiny fee and a strange link</div>
+  </div>
+</body>
+</html>

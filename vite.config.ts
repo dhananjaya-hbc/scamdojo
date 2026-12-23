@@ -1,11 +1,24 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// BASE_PATH is set by the GitHub Pages workflow (e.g. "/scamdojo/").
+// Set by the GitHub Pages workflow:
+//   BASE_PATH  the sub-path the site is served from, e.g. "/scamdojo/"
+//   SITE_URL   the full public address, e.g. "https://owner.github.io/scamdojo/"
+const base = process.env.BASE_PATH ?? '/';
+const siteUrl = process.env.SITE_URL ?? '';
+
+/** Social previews need absolute image URLs; fall back to the base path locally. */
+function siteUrlPlugin(): Plugin {
+  return {
+    name: 'scamdojo-site-url',
+    transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl || base),
+  };
+}
+
 export default defineConfig({
-  base: process.env.BASE_PATH ?? '/',
-  plugins: [react()],
+  base,
+  plugins: [react(), siteUrlPlugin()],
   test: {
     globals: true,
     environment: 'jsdom',
