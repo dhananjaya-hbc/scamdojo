@@ -22,5 +22,5 @@ assuming everything is a scam doesn't always win.
 Play: [SITE_URL]
 Code: [REPO_URL]
 
-The Sinhala was not written by a native speaker and could use a review. Ideas for
+The Sinhala hasn't had a native-speaker review yet, so corrections are welcome. Ideas for
 other common scams are welcome too — please leave out anyone's personal details.
