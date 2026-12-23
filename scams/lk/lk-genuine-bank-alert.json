@@ -1,0 +1,134 @@
+{
+  "id": "lk-genuine-bank-alert",
+  "country": "lk",
+  "category": "banking",
+  "channel": "sms",
+  "isScam": false,
+  "sources": [],
+  "title": { "en": "A card payment alert", "si": "කාඩ්පත් ගෙවීම් දැනුම්දීමක්" },
+  "summary": {
+    "en": "Your bank texts you about a payment on your card.",
+    "si": "ඔබේ කාඩ්පතේ ගෙවීමක් ගැන බැංකුව කෙටි පණිවිඩයක් එවනවා."
+  },
+  "sender": { "en": "RANWALA-BNK", "si": "RANWALA-BNK" },
+  "context": {
+    "en": "A minute ago you paid for groceries at Green Basket Supermarket with your Ranwala Bank debit card.",
+    "si": "මිනිත්තුවකට කලින් ඔබ Ranwala Bank ඩෙබිට් කාඩ්පතෙන් Green Basket සුපිරි වෙළඳසැලේ බඩු සඳහා ගෙව්වා."
+  },
+  "start": "alert",
+  "steps": [
+    {
+      "id": "alert",
+      "messages": [
+        {
+          "text": {
+            "en": "Ranwala Bank: Rs. 3,250.00 spent at GREEN BASKET SUPERMARKET with card ending 48XX. If this was not you, call the number on the back of your card.",
+            "si": "Ranwala Bank: 48XX න් අවසන් වන කාඩ්පතෙන් GREEN BASKET SUPERMARKET හි රු. 3,250.00ක් වියදම් කර ඇත. මෙය ඔබ නොවේ නම්, ඔබේ කාඩ්පතේ පිටුපස ඇති අංකයට අමතන්න."
+          },
+          "clues": ["matchesPurchase", "nothingAsked", "ownNumber"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "That's my shopping. Nothing to do.", "si": "ඒ මගේ බඩු මිලදී ගැනීම. කරන්න දෙයක් නැහැ." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "Banks get faked all the time. Delete it and stop reading bank texts.", "si": "බැංකු නමින් නිතරම ව්‍යාජ පණිවිඩ එනවා. මකලා දාලා බැංකු පණිවිඩ කියවන එක නවත්වන්න." },
+          "ending": "overcautious",
+          "feedback": {
+            "en": "Real alerts like this help you spot fraud on your card. Ignoring all of them removes a useful protection.",
+            "si": "මෙවැනි සැබෑ දැනුම්දීම් ඔබේ කාඩ්පතේ වංචා හඳුනා ගන්න උදව් වෙනවා. ඒවා සියල්ල නොසලකා හැරීමෙන් ප්‍රයෝජනවත් ආරක්ෂාවක් නැති වෙනවා."
+          }
+        },
+        {
+          "text": { "en": "Call the number on the back of my card to double-check.", "si": "තහවුරු කර ගන්න කාඩ්පතේ පිටුපස ඇති අංකයට කතා කරන්න." },
+          "next": "call"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "messages": [
+        {
+          "text": {
+            "en": "[You call the number on your card] Ranwala Bank: Yes, that payment of Rs. 3,250 at Green Basket is on your card. Is there anything else? We will never ask for your PIN or OTP.",
+            "si": "[ඔබ කාඩ්පතේ ඇති අංකයට කතා කරනවා] Ranwala Bank: ඔව්, Green Basket හි රු. 3,250 ගෙවීම ඔබේ කාඩ්පතේ තියෙනවා. තව මොනවා හරි ඕනෙද? අපි කවදාවත් ඔබේ PIN හෝ OTP අංකය ඉල්ලන්නේ නැහැ."
+          },
+          "clues": ["youCalled"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "That's all, thanks.", "si": "එච්චරයි, ස්තූතියි." },
+          "ending": "safe"
+        },
+        {
+          "text": { "en": "I still don't trust it. Cancel my card.", "si": "මම තවමත් විශ්වාස කරන්නේ නැහැ. මගේ කාඩ්පත අවලංගු කරන්න." },
+          "ending": "overcautious"
+        }
+      ]
+    }
+  ],
+  "redFlags": {},
+  "safeSigns": {
+    "matchesPurchase": {
+      "title": { "en": "It matches what you just did", "si": "ඔබ දැන් කළ දෙයට එය ගැළපෙනවා" },
+      "explanation": {
+        "en": "The shop and the amount are exactly what you paid a minute ago.",
+        "si": "වෙළඳසැල සහ මුදල හරියටම ඔබ මිනිත්තුවකට කලින් ගෙවූ ඒවාමයි."
+      }
+    },
+    "nothingAsked": {
+      "title": { "en": "It asks for nothing", "si": "එය කිසිවක් ඉල්ලන්නේ නැහැ" },
+      "explanation": {
+        "en": "No link, no code, no reply needed. It only informs you.",
+        "si": "සබැඳියක් නැහැ, කේතයක් නැහැ, පිළිතුරක් අවශ්‍ය නැහැ. එය ඔබට දැනුම් දෙනවා විතරයි."
+      }
+    },
+    "ownNumber": {
+      "title": { "en": "It sends you to your card, not a new number", "si": "එය ඔබව යොමු කරන්නේ ඔබේ කාඩ්පතට, අලුත් අංකයකට නොවෙයි" },
+      "explanation": {
+        "en": "\"Call the number on the back of your card\" is what real banks say. Scam messages give you their own number or link.",
+        "si": "\"ඔබේ කාඩ්පතේ පිටුපස ඇති අංකයට අමතන්න\" කියන්නේ සැබෑ බැංකු කියන දෙයයි. වංචනික පණිවිඩ තමන්ගේම අංකයක් හෝ සබැඳියක් දෙනවා."
+      }
+    },
+    "youCalled": {
+      "title": { "en": "You made the call", "si": "ඇමතුම ගත්තේ ඔබ" },
+      "explanation": {
+        "en": "Because you dialled the number on your card, you know you reached the real bank.",
+        "si": "ඔබ කාඩ්පතේ ඇති අංකය ඇමතූ නිසා, ඔබට සැබෑ බැංකුව හමු වූ බව ඔබ දන්නවා."
+      }
+    }
+  },
+  "endings": {
+    "safe": {
+      "title": { "en": "Just a normal alert", "si": "සාමාන්‍ය දැනුම්දීමක් පමණයි" },
+      "text": {
+        "en": "This was a real alert for your own purchase. Alerts like this help you notice payments you didn't make.",
+        "si": "මෙය ඔබේම මිලදී ගැනීමක් සඳහා වූ සැබෑ දැනුම්දීමක්. මෙවැනි දැනුම්දීම් ඔබ නොකළ ගෙවීම් හඳුනා ගන්න උදව් වෙනවා."
+      }
+    },
+    "overcautious": {
+      "title": { "en": "Too suspicious", "si": "අධික සැකය" },
+      "text": {
+        "en": "Nothing was stolen, but this alert was real and useful. A genuine alert asks for nothing and points you to your card, not a new number or link.",
+        "si": "කිසිවක් සොරකම් වුණේ නැහැ, නමුත් මෙම දැනුම්දීම සැබෑ සහ ප්‍රයෝජනවත් එකක්. සැබෑ දැනුම්දීමක් කිසිවක් ඉල්ලන්නේ නැති අතර ඔබව යොමු කරන්නේ අලුත් අංකයකට හෝ සබැඳියකට නොව ඔබේ කාඩ්පතටයි."
+      }
+    }
+  },
+  "whySafe": [
+    {
+      "en": "It matched a payment you had just made.",
+      "si": "එය ඔබ දැන් කළ ගෙවීමකට ගැළපුණා."
+    },
+    {
+      "en": "It asked for no link, code, PIN or reply.",
+      "si": "එය සබැඳියක්, කේතයක්, PIN අංකයක් හෝ පිළිතුරක් ඉල්ලුවේ නැහැ."
+    },
+    {
+      "en": "It told you to use the number on your own card, which you can always trust.",
+      "si": "එය ඔබට කිව්වේ ඔබේම කාඩ්පතේ ඇති අංකය භාවිතා කරන්න කියලා. ඒ අංකය ඔබට සැමවිටම විශ්වාස කළ හැකියි."
+    }
+  ]
+}
