@@ -1,0 +1,68 @@
+{
+  "id": "xx-short-scam-name",
+  "country": "xx",
+  "category": "delivery",
+  "channel": "sms",
+  "isScam": true,
+  "sources": [
+    {
+      "url": "https://example.org/replace-with-a-real-news-or-police-page",
+      "title": "Headline of the article or warning",
+      "publisher": "Name of the newspaper, police, CERT or regulator",
+      "date": "2026-01-31"
+    }
+  ],
+  "title": { "en": "Short title shown on the home page", "si": "සිංහල මාතෘකාව" },
+  "summary": {
+    "en": "One neutral sentence. Don't say whether it is a scam.",
+    "si": "සිංහල සාරාංශය"
+  },
+  "sender": { "en": "INVENTED-NAME", "si": "INVENTED-NAME" },
+  "context": {
+    "en": "Optional: what the player was doing before the message arrived.",
+    "si": "සිංහල පසුබිම"
+  },
+  "start": "first",
+  "steps": [
+    {
+      "id": "first",
+      "messages": [
+        {
+          "text": {
+            "en": "The first message. Use invented names and links ending in .example, e.g. invented-co.example/pay",
+            "si": "පළමු පණිවිඩය"
+          },
+          "clues": ["exampleFlag"]
+        }
+      ],
+      "replies": [
+        { "text": { "en": "A safe reply", "si": "ආරක්ෂිත පිළිතුර" }, "ending": "safe" },
+        {
+          "text": { "en": "A reply that goes further", "si": "ඉදිරියට යන පිළිතුර" },
+          "next": "second",
+          "feedback": { "en": "Optional: shown in the replay.", "si": "විකල්ප ප්‍රතිචාරය" }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "messages": [{ "text": { "en": "The next message.", "si": "ඊළඟ පණිවිඩය" } }],
+      "replies": [
+        { "text": { "en": "Stop in time", "si": "වෙලාවට නවතින්න" }, "ending": "risky" },
+        { "text": { "en": "Fall for it", "si": "රැවටෙන්න" }, "ending": "scammed" }
+      ]
+    }
+  ],
+  "redFlags": {
+    "exampleFlag": {
+      "title": { "en": "Name of the warning sign", "si": "අනතුරු ලකුණේ නම" },
+      "explanation": { "en": "Why it is a warning sign, in one or two sentences.", "si": "පැහැදිලි කිරීම" }
+    }
+  },
+  "endings": {
+    "safe": { "title": { "en": "Safe ending title", "si": "මාතෘකාව" }, "text": { "en": "What happened.", "si": "විස්තරය" } },
+    "risky": { "title": { "en": "Risky ending title", "si": "මාතෘකාව" }, "text": { "en": "What happened.", "si": "විස්තරය" } },
+    "scammed": { "title": { "en": "Scammed ending title", "si": "මාතෘකාව" }, "text": { "en": "What happened.", "si": "විස්තරය" } }
+  },
+  "ifItHappened": [{ "en": "A practical step for a victim.", "si": "ප්‍රායෝගික පියවරක්" }]
+}
