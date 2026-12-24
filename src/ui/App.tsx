@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { Scam } from '../engine/types';
 import { Game } from './Game';
 import { Home } from './Home';
@@ -15,7 +15,7 @@ export function App({ scams }: { scams: Scam[] }) {
 
   // On navigation, move focus to the new page's heading so screen readers announce it.
   const firstRender = useRef(true);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;

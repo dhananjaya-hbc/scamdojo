@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { buildReplay, type GameState } from '../engine/game';
 import type { Scam } from '../engine/types';
 import { useI18n } from './i18n';
@@ -16,7 +16,7 @@ export function Replay({ scam, state, onBack, onRestart }: Props) {
   const entries = buildReplay(scam, state);
   const isCall = scam.channel === 'call';
 
-  useEffect(() => headingRef.current?.focus(), []);
+  useLayoutEffect(() => headingRef.current?.focus(), []);
 
   return (
     <section className="replay" aria-labelledby="replay-title">

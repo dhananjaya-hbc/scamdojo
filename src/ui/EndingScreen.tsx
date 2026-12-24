@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { isGoodEnding, type GameState } from '../engine/game';
 import type { Clue, Scam } from '../engine/types';
 import { useI18n } from './i18n';
@@ -20,7 +20,7 @@ export function EndingScreen({ scam, state, onReplay, onRestart, onExit, next }:
   const kind = state.ending!;
   const ending = scam.endings[kind]!;
 
-  useEffect(() => headingRef.current?.focus(), []);
+  useLayoutEffect(() => headingRef.current?.focus(), []);
 
   const clues: [string, Clue][] = Object.entries(scam.isScam ? scam.redFlags : (scam.safeSigns ?? {}));
 

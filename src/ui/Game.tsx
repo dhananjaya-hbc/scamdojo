@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { chooseReply, currentReplies, getStep, startGame, type GameState } from '../engine/game';
 import type { EndingKind, Scam } from '../engine/types';
 import { format } from '../i18n/strings';
@@ -57,8 +57,10 @@ export function Game({ scam, onFinish, onExit, next }: Props) {
     endRef.current?.scrollIntoView?.({ block: 'end', behavior: reduced ? 'auto' : 'smooth' });
   }, [shown, reduced]);
 
-  // Keyboard users keep their place: focus the first new reply.
-  useEffect(() => {
+  // Keyboard users keep their place: focus the first new reply. A layout
+  // effect moves focus in the same commit that renders the buttons, so focus
+  // is never briefly lost to the page.
+  useLayoutEffect(() => {
     if (!revealing && !state.ending && choseByKeyboard.current) {
       repliesRef.current?.querySelector('button')?.focus();
     }
