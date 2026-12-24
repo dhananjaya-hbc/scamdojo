@@ -1,6 +1,6 @@
 <!--
 DRAFT for a Sri Lankan subreddit. Check the subreddit's rules on
-self-promotion before posting. Replace [SITE_URL] and [REPO_URL].
+self-promotion before posting.
 -->
 
 **Title:** I made a free game where you practise on fake scam messages (parcel fee, part-time job, "bank" OTP call) — English and Sinhala
@@ -19,8 +19,8 @@ assuming everything is a scam doesn't always win.
 - English and Sinhala
 - Every scam links to a news report showing it really happens
 
-Play: [SITE_URL]
-Code: [REPO_URL]
+Play: https://dhananjaya-hbc.github.io/scamdojo/
+Code: https://github.com/dhananjaya-hbc/scamdojo
 
 The Sinhala hasn't had a native-speaker review yet, so corrections are welcome. Ideas for
 other common scams are welcome too — please leave out anyone's personal details.

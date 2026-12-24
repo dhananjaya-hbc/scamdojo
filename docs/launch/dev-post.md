@@ -2,11 +2,11 @@
 title: "ScamDojo: practise on fake scams so you can spot the real ones"
 published: false
 tags: opensource, react, typescript, security
-cover_image: <!-- [SITE_URL]social-preview.png -->
+cover_image: https://dhananjaya-hbc.github.io/scamdojo/social-preview.png
 ---
 
 <!--
-DRAFT. Before publishing, replace [SITE_URL] and [REPO_URL], re-read every
+DRAFT. Before publishing, re-read every
 claim, and check that the scenario count still matches the site.
 -->
 
@@ -19,8 +19,8 @@ moment when it is happening to you.
 So I built **ScamDojo**, a small open-source game where you **play** the
 conversation.
 
-👉 Play: [SITE_URL]
-👉 Code: [REPO_URL]
+👉 Play: https://dhananjaya-hbc.github.io/scamdojo/
+👉 Code: https://github.com/dhananjaya-hbc/scamdojo
 
 ## How it works
 
