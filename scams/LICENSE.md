@@ -9,7 +9,7 @@ Full legal text: <https://creativecommons.org/licenses/by/4.0/legalcode>
 You may share and adapt these scenarios for any purpose, including in
 classrooms, workshops and other projects, as long as you give credit, for example:
 
-> Scenario from ScamDojo (https://github.com/OWNER/scamdojo), CC BY 4.0.
+> Scenario from ScamDojo (https://github.com/dhananjaya-hbc/scamdojo), CC BY 4.0.
 
 and indicate if you changed it.
 
