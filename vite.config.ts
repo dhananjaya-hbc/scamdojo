@@ -25,5 +25,8 @@ export default defineConfig({
     setupFiles: ['./src/test-setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     passWithNoTests: true,
+    // Above the 5 s findBy wait in src/test-setup.ts, so a slow wait reports
+    // the missing element rather than a bare test timeout.
+    testTimeout: 15_000,
   },
 });
