@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { chooseReply, currentReplies, getStep, startGame, type GameState } from '../engine/game';
+import { replyOrder } from '../engine/shuffle';
 import type { EndingKind, Scam } from '../engine/types';
 import { format } from '../i18n/strings';
 import { EndingScreen } from './EndingScreen';
@@ -10,6 +11,9 @@ import { useReducedMotion } from './useReducedMotion';
 /** Time the "typing…" indicator shows before each incoming message. */
 export const TYPING_DELAY_MS = 900;
 
+/** A fresh seed for each playthrough, so the reply order changes. */
+const randomSeed = () => Math.floor(Math.random() * 2 ** 32);
+
 const CHANNEL_ICON: Record<Scam['channel'], string> = { sms: '✉️', chat: '💬', call: '📞' };
 
 interface Props {
@@ -18,14 +22,18 @@ interface Props {
   onExit: () => void;
   /** Link shown on the ending screen: next scenario or the score page. */
   next?: { href: string; label: string };
+  /** Fixes the reply order of the first playthrough (for tests). */
+  seed?: number;
 }
 
 type View = 'chat' | 'replay';
 
-export function Game({ scam, onFinish, onExit, next }: Props) {
+export function Game({ scam, onFinish, onExit, next, seed: initialSeed }: Props) {
   const { t, tx } = useI18n();
   const reduced = useReducedMotion();
   const [state, setState] = useState<GameState>(() => startGame(scam));
+  // Kept for the whole playthrough, so redraws and language changes keep the order.
+  const [seed, setSeed] = useState(() => initialSeed ?? randomSeed());
   // How many transcript entries are visible; the rest are still "typing".
   const [shown, setShown] = useState(0);
   const [view, setView] = useState<View>('chat');
@@ -68,6 +76,7 @@ export function Game({ scam, onFinish, onExit, next }: Props) {
 
   const restart = () => {
     setState(startGame(scam));
+    setSeed(randomSeed());
     setShown(0);
     setView('chat');
   };
@@ -97,6 +106,8 @@ export function Game({ scam, onFinish, onExit, next }: Props) {
   }
 
   const replies = revealing ? [] : currentReplies(scam, state);
+  // Shown in shuffled order; each button still applies its original index.
+  const order = replyOrder(replies.length, seed, state.stepId);
 
   return (
     <section className={`phone phone--${scam.channel}`} aria-labelledby="chat-title">
@@ -154,14 +165,14 @@ export function Game({ scam, onFinish, onExit, next }: Props) {
       </div>
 
       <div className="phone__replies" ref={repliesRef} role="group" aria-label={t.chooseReply}>
-        {replies.map((reply, i) => (
+        {order.map((i) => (
           <button
             key={`${state.stepId}-${i}`}
             type="button"
             className="btn btn--reply"
             onClick={(e) => choose(i, e.detail === 0)}
           >
-            {tx(reply.text)}
+            {tx(replies[i].text)}
           </button>
         ))}
       </div>
