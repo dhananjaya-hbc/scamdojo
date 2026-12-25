@@ -64,7 +64,7 @@ nothing.
 seed and varies between seeds, and a UI test proves that clicking a shuffled
 reply applies the right choice.
 
-### [ ] 1.2 Require languages per country
+### [x] 1.2 Require languages per country
 **Problem:** every file must include Sinhala, so people outside Sri Lanka are
 blocked.
 
