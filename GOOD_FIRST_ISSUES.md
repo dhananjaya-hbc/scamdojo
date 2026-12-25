@@ -86,9 +86,9 @@ one country exists.
 
 **Area:** i18n · **Skills:** TypeScript, Tamil
 
-Follow the steps at the top of `src/i18n/locales.ts`: add `ta`, create
-`src/i18n/strings/ta.ts`, and leave `REQUIRED_LOCALES` unchanged so existing
-scams fall back to English until translated.
+Follow the steps at the top of `src/i18n/locales.ts`: add `ta` and create
+`src/i18n/strings/ta.ts`. Don't add `ta` to any country in `COUNTRY_LOCALES`
+yet, so existing scams fall back to English until translated.
 
 **Done when:** the language switch shows தமிழ் and the build passes.
 
