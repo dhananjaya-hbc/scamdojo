@@ -6,3 +6,6 @@ coverage/
 .env
 .env.*
 *.log
+
+# Launch drafts stay on the maintainer's computer.
+docs/launch/
