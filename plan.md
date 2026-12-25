@@ -46,7 +46,7 @@ That counts as the day's work.
 
 ## Phase 1: Fair game, open door
 
-### [ ] 1.1 Shuffle the replies (do this first)
+### [x] 1.1 Shuffle the replies (do this first)
 **Problem:** in all five scenarios, always choosing the first reply reaches
 the `safe` ending. People can win without reading, and AI results would mean
 nothing.
