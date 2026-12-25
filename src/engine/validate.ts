@@ -1,4 +1,4 @@
-import { REQUIRED_LOCALES } from '../i18n/locales';
+import { requiredLocales } from '../i18n/locales';
 import { scanText } from './contentGuard';
 import { CHANNELS, ENDING_KINDS, type EndingKind } from './types';
 
@@ -59,6 +59,8 @@ export function validateScam(data: unknown, ctx: ValidateContext = {}): Issue[] 
   }
 
   // ---- localized text helper -------------------------------------------
+  // A missing or malformed country is reported below; check English only then.
+  const locales = requiredLocales(isStr(data.country) ? data.country : '');
   const textFields: { path: string; value: string }[] = [];
   const checkText = (value: unknown, path: string, required = true) => {
     if (value === undefined && !required) return;
@@ -66,7 +68,7 @@ export function validateScam(data: unknown, ctx: ValidateContext = {}): Issue[] 
       add('schema', path, 'Expected a translated text object like { "en": "...", "si": "..." }.');
       return;
     }
-    for (const loc of REQUIRED_LOCALES) {
+    for (const loc of locales) {
       if (!isStr(value[loc])) add('missing-translation', `${path}.${loc}`, `Missing "${loc}" translation.`);
     }
     for (const [loc, s] of Object.entries(value)) {

@@ -1,3 +1,4 @@
+import { requiredLocales } from '../i18n/locales';
 import { validateCollection, validateScam } from './validate';
 import type { Scam } from './types';
 
@@ -80,6 +81,18 @@ describe('validateScam', () => {
     }
   });
 
+  it('requires only English outside Sri Lanka', () => {
+    const englishOnly = <T,>(value: T): T =>
+      JSON.parse(JSON.stringify(value), (key, v) => (key === 'si' ? undefined : v));
+    const g = englishOnly(genuine());
+    expect(JSON.stringify(g)).not.toContain('"si"');
+
+    expect(validateScam({ ...g, id: 'us-genuine-test', country: 'us' })).toEqual([]);
+    const lk = validateScam(g);
+    expect(lk.length).toBeGreaterThan(0);
+    expect(lk.every((i) => i.code === 'missing-translation' && i.path.endsWith('.si'))).toBe(true);
+  });
+
   it('checks translations of the optional context', () => {
     const g = genuine();
     expect(validateScam({ ...g, context: t('You ordered a parcel.') })).toEqual([]);
@@ -107,5 +120,14 @@ describe('validateCollection', () => {
     ]);
     expect(result.get('a.json')).toEqual([]);
     expect(result.get('b.json')![0].code).toBe('duplicate-id');
+  });
+});
+
+describe('requiredLocales', () => {
+  it('requires Sinhala for Sri Lanka and only English elsewhere', () => {
+    expect(requiredLocales('lk')).toEqual(['en', 'si']);
+    expect(requiredLocales('us')).toEqual(['en']);
+    expect(requiredLocales('')).toEqual(['en']);
+    expect(requiredLocales('constructor')).toEqual(['en']);
   });
 });

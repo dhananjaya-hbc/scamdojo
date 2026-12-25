@@ -1,6 +1,6 @@
 import type { Locale } from '../i18n/locales';
 
-/** Text in several languages. `en` is always required; others per REQUIRED_LOCALES. */
+/** Text in several languages. `en` is always required; others per requiredLocales(country). */
 export type LocalizedText = { en: string } & Partial<Record<Locale, string>>;
 
 export type Channel = 'sms' | 'chat' | 'call';
