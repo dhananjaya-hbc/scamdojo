@@ -76,7 +76,7 @@ blocked.
 **Done when:** an English-only `us` file passes, and an English-only `lk` file
 still fails.
 
-### [ ] 1.3 Handle English fallback properly
+### [x] 1.3 Handle English fallback properly
 - When a text is missing in the chosen language, mark the English text with
   `lang="en"` so screen readers pronounce it correctly.
 - Show a small "English only" label on those cards on the home page.
