@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import fixture from '../../scripts/fixtures/valid/lk/fixture-ok.json';
 import type { Scam } from '../engine/types';
@@ -57,4 +57,35 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Clear results and play again' }));
     expect(screen.getByText('You have not finished any scenarios yet.')).toBeInTheDocument();
   });
+
+  it('marks English fallback text when a scenario has no Sinhala', async () => {
+    const user = userEvent.setup();
+    const englishOnly: Scam = {
+      ...JSON.parse(JSON.stringify(scam), (key, v) => (key === 'si' ? undefined : v)),
+      id: 'us-test',
+      country: 'us',
+    };
+    renderWithI18n(<App scams={[scam, englishOnly]} />, 'si');
+
+    // Home: only the untranslated scenario is labelled.
+    const translatedCard = screen.getByRole('link', { name: /පරීක්ෂණ වංචාව/ });
+    const englishCard = screen.getByRole('link', { name: /Test scam/ });
+    expect(within(englishCard).getByText('ඉංග්‍රීසියෙන් පමණි')).toBeInTheDocument();
+    expect(within(translatedCard).queryByText('ඉංග්‍රීසියෙන් පමණි')).not.toBeInTheDocument();
+    expect(within(englishCard).getByText('Test scam')).toHaveAttribute('lang', 'en');
+
+    // Chat: English text shown in Sinhala mode is marked for screen readers.
+    await user.click(englishCard);
+    expect(await screen.findByText('Pay now at testco.example')).toHaveAttribute('lang', 'en');
+    expect(screen.getByRole('button', { name: 'Ask more' })).toContainHTML('<span lang="en">Ask more</span>');
+    expect(document.documentElement.lang).toBe('si');
+  });
+
+  it('does not mark text that is in the chosen language', async () => {
+    window.location.hash = '#/play/fixture-ok';
+    renderWithI18n(<App scams={[scam]} />, 'si');
+    const message = await screen.findByText('testco.example හි දැන් ගෙවන්න');
+    expect(message.closest('[lang="en"]')).toBeNull();
+  });
 });
+

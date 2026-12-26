@@ -1,13 +1,13 @@
-import { scoreResults, type Results } from '../engine/game';
+import { isFullyTranslated, scoreResults, type Results } from '../engine/game';
 import type { Scam } from '../engine/types';
 import { format } from '../i18n/strings';
-import { useI18n } from './i18n';
+import { Tx, useI18n } from './i18n';
 import { routeHref } from './useHashRoute';
 
 const CHANNEL_ICON: Record<Scam['channel'], string> = { sms: '✉️', chat: '💬', call: '📞' };
 
 export function Home({ scams, results }: { scams: Scam[]; results: Results }) {
-  const { t, tx } = useI18n();
+  const { locale, t } = useI18n();
   const score = scoreResults(results, scams.map((s) => s.id));
   const next = scams.find((s) => !results[s.id]);
 
@@ -45,8 +45,9 @@ export function Home({ scams, results }: { scams: Scam[]; results: Results }) {
                   <span aria-hidden="true">{CHANNEL_ICON[scam.channel]} </span>
                   {t.channel[scam.channel]}
                 </span>
-                <strong className="card__title">{tx(scam.title)}</strong>
-                <span className="card__summary">{tx(scam.summary)}</span>
+                <strong className="card__title"><Tx text={scam.title} /></strong>
+                <span className="card__summary"><Tx text={scam.summary} /></span>
+                {!isFullyTranslated(scam, locale) && <span className="card__lang">{t.englishOnly}</span>}
                 {results[scam.id] && (
                   <span className={`card__result card__result--${results[scam.id]}`}>{t.ending[results[scam.id]]}</span>
                 )}

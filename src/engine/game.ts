@@ -1,9 +1,32 @@
 import { DEFAULT_LOCALE, type Locale } from '../i18n/locales';
 import type { Clue, EndingKind, LocalizedText, Reply, Scam, Step } from './types';
 
+/**
+ * Pick the text for a locale, falling back to the default language, and say
+ * which language was used so the UI can mark fallback text with `lang`.
+ */
+export function localizeWithLang(text: LocalizedText, locale: Locale): { text: string; lang: Locale } {
+  const own = text[locale];
+  if (own) return { text: own, lang: locale };
+  return { text: text[DEFAULT_LOCALE] || text.en, lang: DEFAULT_LOCALE };
+}
+
 /** Pick the text for a locale, falling back to the default language. */
 export function localize(text: LocalizedText, locale: Locale): string {
-  return text[locale] || text[DEFAULT_LOCALE] || text.en;
+  return localizeWithLang(text, locale).text;
+}
+
+/** True when every translated text in the scenario has the given language. */
+export function isFullyTranslated(scam: Scam, locale: Locale): boolean {
+  const walk = (value: unknown): boolean => {
+    if (Array.isArray(value)) return value.every(walk);
+    if (!value || typeof value !== 'object') return true;
+    const obj = value as Record<string, unknown>;
+    // A translated text is an object with an English string.
+    if (typeof obj.en === 'string') return typeof obj[locale] === 'string' && obj[locale] !== '';
+    return Object.values(obj).every(walk);
+  };
+  return walk(scam);
 }
 
 /**

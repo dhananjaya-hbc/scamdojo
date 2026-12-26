@@ -1,7 +1,7 @@
 import { scoreResults, type Results } from '../engine/game';
 import type { Scam } from '../engine/types';
 import { format } from '../i18n/strings';
-import { useI18n } from './i18n';
+import { Tx, useI18n } from './i18n';
 import { ShareButton } from './ShareButton';
 import { routeHref } from './useHashRoute';
 
@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function Score({ scams, results, onReset }: Props) {
-  const { t, tx } = useI18n();
+  const { t } = useI18n();
   const score = scoreResults(results, scams.map((s) => s.id));
 
   const message =
@@ -41,7 +41,7 @@ export function Score({ scams, results, onReset }: Props) {
           const ending = results[scam.id];
           return (
             <li key={scam.id}>
-              <a href={routeHref({ name: 'play', id: scam.id })}>{tx(scam.title)}</a>
+              <a href={routeHref({ name: 'play', id: scam.id })}><Tx text={scam.title} /></a>
               <span className={`score__result score__result--${ending ?? 'none'}`}>
                 {ending ? t.ending[ending] : t.scoreUnplayed}
               </span>

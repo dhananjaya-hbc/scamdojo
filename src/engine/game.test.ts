@@ -5,7 +5,9 @@ import {
   cluesSeen,
   currentReplies,
   enumeratePaths,
+  isFullyTranslated,
   localize,
+  localizeWithLang,
   scoreResults,
   startGame,
 } from './game';
@@ -68,5 +70,30 @@ describe('game engine', () => {
       good: 1,
       total: 4,
     });
+  });
+});
+
+describe('English fallback', () => {
+  const scam = fixture as Scam;
+  const englishOnly = <T,>(value: T): T =>
+    JSON.parse(JSON.stringify(value), (key, v) => (key === 'si' ? undefined : v));
+
+  it('says which language a text was shown in', () => {
+    expect(localizeWithLang({ en: 'Hi', si: 'ආයුබෝවන්' }, 'si')).toEqual({ text: 'ආයුබෝවන්', lang: 'si' });
+    expect(localizeWithLang({ en: 'Hi' }, 'si')).toEqual({ text: 'Hi', lang: 'en' });
+    expect(localizeWithLang({ en: 'Hi', si: '' }, 'si')).toEqual({ text: 'Hi', lang: 'en' });
+    expect(localizeWithLang({ en: 'Hi' }, 'en')).toEqual({ text: 'Hi', lang: 'en' });
+  });
+
+  it('knows whether a whole scenario is translated', () => {
+    expect(isFullyTranslated(scam, 'si')).toBe(true);
+    expect(isFullyTranslated(scam, 'en')).toBe(true);
+    expect(isFullyTranslated(englishOnly(scam), 'si')).toBe(false);
+    expect(isFullyTranslated(englishOnly(scam), 'en')).toBe(true);
+
+    // One missing reply translation deep in the steps is enough.
+    const partial = structuredClone(scam);
+    delete partial.steps[1].replies[0].text.si;
+    expect(isFullyTranslated(partial, 'si')).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { buildReplay, type GameState } from '../engine/game';
 import type { Scam } from '../engine/types';
-import { useI18n } from './i18n';
+import { Tx, useI18n } from './i18n';
 
 interface Props {
   scam: Scam;
@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function Replay({ scam, state, onBack, onRestart }: Props) {
-  const { t, tx } = useI18n();
+  const { t } = useI18n();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const entries = buildReplay(scam, state);
   const isCall = scam.channel === 'call';
@@ -32,9 +32,9 @@ export function Replay({ scam, state, onBack, onRestart }: Props) {
               <li key={i} className="replay__item replay__item--me">
                 <div className="bubble bubble--me">
                   <span className="visually-hidden">{t.yourChoice}: </span>
-                  {tx(entry.text)}
+                  <Tx text={entry.text} />
                 </div>
-                {entry.feedback && <p className="replay__feedback">{tx(entry.feedback)}</p>}
+                {entry.feedback && <p className="replay__feedback"><Tx text={entry.feedback} /></p>}
               </li>
             );
           }
@@ -46,15 +46,15 @@ export function Replay({ scam, state, onBack, onRestart }: Props) {
                 className={`bubble ${entry.note ? 'bubble--note' : 'bubble--them'}${marked ? (hasRed ? ' bubble--flagged' : ' bubble--safe') : ''}`}
               >
                 {isCall && !entry.note && <span className="bubble__speaker">{t.caller}: </span>}
-                {tx(entry.text)}
+                <Tx text={entry.text} />
               </div>
               {entry.clues.map((clue) => (
                 <div key={clue.id} className={`clue clue--${clue.kind}`}>
                   <strong>
                     <span aria-hidden="true">{clue.kind === 'red' ? '🚩 ' : '✅ '}</span>
-                    {clue.kind === 'red' ? t.redFlag : t.safeSign}: {tx(clue.title)}
+                    {clue.kind === 'red' ? t.redFlag : t.safeSign}: <Tx text={clue.title} />
                   </strong>
-                  <span>{tx(clue.explanation)}</span>
+                  <span><Tx text={clue.explanation} /></span>
                 </div>
               ))}
             </li>

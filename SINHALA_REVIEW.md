@@ -63,6 +63,7 @@ File: `src/i18n/strings/si.ts`
 | `scoreSome` | Good start. Replay the ones you missed and look at the red flags again. | හොඳ ආරම්භයක්. ඔබට මඟ හැරුණු ඒවා නැවත ක්‍රීඩා කර අනතුරු ලකුණු නැවත බලන්න. |
 | `scoreNone` | These are hard. Use the replays to learn the warning signs, then try again. | මේවා අමාරුයි. අනතුරු ලකුණු ඉගෙන ගන්න නැවත බැලීම් භාවිතා කර, නැවත උත්සාහ කරන්න. |
 | `scoreUnplayed` | Not played yet | තවම ක්‍රීඩා කර නැත |
+| `englishOnly` | English only | ඉංග්‍රීසියෙන් පමණි |
 | `scoreEmpty` | You have not finished any scenarios yet. | ඔබ තවම කිසිදු අවස්ථාවක් අවසන් කර නැත. |
 | `share` | Share ScamDojo | ScamDojo බෙදා ගන්න |
 | `shareText` | Practise on fake scams. Spot the real ones. | ව්‍යාජ වංචා සමඟ පුහුණු වන්න. සැබෑ ඒවා හඳුනා ගන්න. |

@@ -52,6 +52,8 @@ export const en = {
   scoreSome: 'Good start. Replay the ones you missed and look at the red flags again.',
   scoreNone: 'These are hard. Use the replays to learn the warning signs, then try again.',
   scoreUnplayed: 'Not played yet',
+  /** Home page card label for a scenario not translated into the chosen language. */
+  englishOnly: 'English only',
   scoreEmpty: 'You have not finished any scenarios yet.',
   share: 'Share ScamDojo',
   shareText: 'Practise on fake scams. Spot the real ones.',

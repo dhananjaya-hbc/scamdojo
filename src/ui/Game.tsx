@@ -4,7 +4,7 @@ import { replyOrder } from '../engine/shuffle';
 import type { EndingKind, Scam } from '../engine/types';
 import { format } from '../i18n/strings';
 import { EndingScreen } from './EndingScreen';
-import { useI18n } from './i18n';
+import { Tx, useI18n } from './i18n';
 import { Replay } from './Replay';
 import { useReducedMotion } from './useReducedMotion';
 
@@ -117,7 +117,7 @@ export function Game({ scam, onFinish, onExit, next, seed: initialSeed }: Props)
         </span>
         <div>
           <h1 id="chat-title" className="phone__name">
-            {sender}
+            <Tx text={scam.sender} />
           </h1>
           <p className="phone__channel">{t.channel[scam.channel]}</p>
         </div>
@@ -129,7 +129,7 @@ export function Game({ scam, onFinish, onExit, next, seed: initialSeed }: Props)
       {scam.context && (
         <p className="phone__context">
           <strong>{t.situation}: </strong>
-          {tx(scam.context)}
+          <Tx text={scam.context} />
         </p>
       )}
       <div className="phone__log" role="log" aria-label={format(t.conversation, { name: sender })}>
@@ -140,14 +140,14 @@ export function Game({ scam, onFinish, onExit, next, seed: initialSeed }: Props)
             return (
               <div key={i} className={message.note ? 'bubble bubble--note' : 'bubble bubble--them'}>
                 {isCall && !message.note && <span className="bubble__speaker">{t.caller}: </span>}
-                {tx(message.text)}
+                <Tx text={message.text} />
               </div>
             );
           }
           return (
             <div key={i} className="bubble bubble--me">
               <span className="visually-hidden">{t.you}: </span>
-              {tx(step.replies[entry.replyIndex].text)}
+              <Tx text={step.replies[entry.replyIndex].text} />
             </div>
           );
         })}
@@ -172,7 +172,7 @@ export function Game({ scam, onFinish, onExit, next, seed: initialSeed }: Props)
             className="btn btn--reply"
             onClick={(e) => choose(i, e.detail === 0)}
           >
-            {tx(replies[i].text)}
+            <Tx text={replies[i].text} />
           </button>
         ))}
       </div>

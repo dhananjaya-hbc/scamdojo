@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { isGoodEnding, type GameState } from '../engine/game';
 import type { Clue, Scam } from '../engine/types';
-import { useI18n } from './i18n';
+import { Tx, useI18n } from './i18n';
 
 interface Props {
   scam: Scam;
@@ -15,7 +15,7 @@ interface Props {
 const ENDING_ICON = { safe: '🛡️', risky: '⚠️', scammed: '💸', overcautious: '🤔' } as const;
 
 export function EndingScreen({ scam, state, onReplay, onRestart, onExit, next }: Props) {
-  const { t, tx } = useI18n();
+  const { t } = useI18n();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const kind = state.ending!;
   const ending = scam.endings[kind]!;
@@ -31,9 +31,9 @@ export function EndingScreen({ scam, state, onReplay, onRestart, onExit, next }:
         {t.ending[kind]}
       </p>
       <h1 id="ending-title" ref={headingRef} tabIndex={-1}>
-        {tx(ending.title)}
+        <Tx text={ending.title} />
       </h1>
-      <p>{tx(ending.text)}</p>
+      <p><Tx text={ending.text} /></p>
       <p className={`verdict ${isGoodEnding(kind) ? 'verdict--good' : 'verdict--bad'}`}>
         <strong>{scam.isScam ? t.verdictScam : t.verdictGenuine}</strong>
       </p>
@@ -59,8 +59,8 @@ export function EndingScreen({ scam, state, onReplay, onRestart, onExit, next }:
       <ul className="clue-list">
         {clues.map(([id, clue]) => (
           <li key={id} className={scam.isScam ? 'clue clue--red' : 'clue clue--safe'}>
-            <strong>{tx(clue.title)}</strong>
-            <span>{tx(clue.explanation)}</span>
+            <strong><Tx text={clue.title} /></strong>
+            <span><Tx text={clue.explanation} /></span>
           </li>
         ))}
       </ul>
@@ -70,7 +70,7 @@ export function EndingScreen({ scam, state, onReplay, onRestart, onExit, next }:
           <h2>{t.ifItHappened}</h2>
           <ul className="advice">
             {scam.ifItHappened.map((tip, i) => (
-              <li key={i}>{tx(tip)}</li>
+              <li key={i}><Tx text={tip} /></li>
             ))}
           </ul>
         </>
@@ -81,7 +81,7 @@ export function EndingScreen({ scam, state, onReplay, onRestart, onExit, next }:
           <h2>{t.whySafe}</h2>
           <ul className="advice">
             {scam.whySafe.map((tip, i) => (
-              <li key={i}>{tx(tip)}</li>
+              <li key={i}><Tx text={tip} /></li>
             ))}
           </ul>
         </>
