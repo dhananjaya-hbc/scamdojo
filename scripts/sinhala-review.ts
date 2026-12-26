@@ -3,6 +3,8 @@
  *
  * Writes SINHALA_REVIEW.md: every Sinhala string (UI and scam content) next to
  * its English original, so a native speaker can review the translations.
+ * Scam files with no Sinhala at all (English-only scenarios from other
+ * countries) are left out.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -57,8 +59,10 @@ export function buildReview(root = resolve('scams')): string {
   ];
   for (const file of findScamFiles(root)) {
     const data = JSON.parse(readFileSync(file, 'utf8'));
+    const rows = collectScam(data);
+    if (rows.length === 0) continue;
     const name = relative(resolve('.'), file);
-    parts.push('', `## ${data.title?.en ?? data.id}`, '', `File: \`${name}\``, '', table(collectScam(data)));
+    parts.push('', `## ${data.title?.en ?? data.id}`, '', `File: \`${name}\``, '', table(rows));
   }
   return parts.join('\n') + '\n';
 }
