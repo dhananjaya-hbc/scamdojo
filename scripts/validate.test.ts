@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { validateDirectory } from './validate';
+import { translationSummary, validateDirectory } from './validate';
 
 const fixtures = join(import.meta.dirname, 'fixtures');
 
@@ -31,6 +31,28 @@ describe('validateDirectory', () => {
 
   it('reports a problem in every broken file', () => {
     for (const r of broken) expect(r.issues.length, r.file).toBeGreaterThan(0);
+  });
+});
+
+describe('translationSummary', () => {
+  it('counts missing strings by language across files', () => {
+    const missing = validateDirectory(join(fixtures, 'broken'));
+    expect(translationSummary(missing)).toEqual(['Missing Sinhala: 1 string']);
+    expect(translationSummary([...missing, {
+      file: 'another.json',
+      issues: [
+        { code: 'missing-translation', path: 'title.en', message: 'Missing English' },
+        { code: 'missing-translation', path: 'title.si', message: 'Missing Sinhala' },
+      ],
+    }])).toEqual(['Missing English: 1 string', 'Missing Sinhala: 2 strings']);
+  });
+
+  it('prints nothing for complete translations, even with unrelated errors', () => {
+    expect(translationSummary(validateDirectory(join(fixtures, 'valid')))).toEqual([]);
+    expect(translationSummary([{
+      file: 'invalid.json',
+      issues: [{ code: 'schema', path: 'title.si', message: 'Invalid title' }],
+    }])).toEqual([]);
   });
 });
 

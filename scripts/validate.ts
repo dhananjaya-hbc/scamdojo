@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { validateCollection, validateScam, type Issue } from '../src/engine/validate';
+import { LOCALES } from '../src/i18n/locales';
 
 export interface FileReport {
   file: string;
@@ -53,6 +54,22 @@ export function validateDirectory(root: string): FileReport[] {
   return [...reports].map(([file, issues]) => ({ file, issues }));
 }
 
+export function translationSummary(reports: FileReport[]): string[] {
+  const counts = new Map<string, number>();
+  for (const { issues } of reports) {
+    for (const issue of issues) {
+      if (issue.code !== 'missing-translation') continue;
+      const locale = issue.path.slice(issue.path.lastIndexOf('.') + 1);
+      counts.set(locale, (counts.get(locale) ?? 0) + 1);
+    }
+  }
+
+  return LOCALES.flatMap(({ code, englishName }) => {
+    const count = counts.get(code);
+    return count ? [`Missing ${englishName}: ${count} ${count === 1 ? 'string' : 'strings'}`] : [];
+  });
+}
+
 function main() {
   const root = resolve(process.argv[2] ?? 'scams');
   if (!existsSync(root) || !statSync(root).isDirectory()) {
@@ -75,6 +92,7 @@ function main() {
 
   if (reports.length === 0) console.log(`No scam files found in ${relative(process.cwd(), root) || '.'}.`);
   console.log(`\n${reports.length} file(s), ${problems} problem(s).`);
+  for (const line of translationSummary(reports)) console.log(line);
   process.exitCode = problems > 0 ? 1 : 0;
 }
 
