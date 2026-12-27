@@ -84,7 +84,7 @@ still fails.
 
 **Done when:** a UI test covers an English-only scenario viewed in Sinhala.
 
-### [ ] 1.4 Update the contributor guide
+### [x] 1.4 Update the contributor guide
 Update `CONTRIBUTING.md`, `README.md`, `CLAUDE.md`, the pull request template
 and the validator's error hint, so all say that only English is required
 outside Sri Lanka.
