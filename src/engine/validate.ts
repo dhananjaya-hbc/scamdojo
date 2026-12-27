@@ -60,16 +60,18 @@ export function validateScam(data: unknown, ctx: ValidateContext = {}): Issue[] 
 
   // ---- localized text helper -------------------------------------------
   // A missing or malformed country is reported below; check English only then.
-  const locales = requiredLocales(isStr(data.country) ? data.country : '');
+  const country = isStr(data.country) ? data.country : '';
+  const locales = requiredLocales(country);
+  const needs = country ? ` Scenarios for "${country}" need: ${locales.join(', ')}.` : '';
   const textFields: { path: string; value: string }[] = [];
   const checkText = (value: unknown, path: string, required = true) => {
     if (value === undefined && !required) return;
     if (!isObj(value)) {
-      add('schema', path, 'Expected a translated text object like { "en": "...", "si": "..." }.');
+      add('schema', path, 'Expected a translated text object like { "en": "..." }.');
       return;
     }
     for (const loc of locales) {
-      if (!isStr(value[loc])) add('missing-translation', `${path}.${loc}`, `Missing "${loc}" translation.`);
+      if (!isStr(value[loc])) add('missing-translation', `${path}.${loc}`, `Missing "${loc}" translation.${needs}`);
     }
     for (const [loc, s] of Object.entries(value)) {
       if (typeof s === 'string') textFields.push({ path: `${path}.${loc}`, value: s });

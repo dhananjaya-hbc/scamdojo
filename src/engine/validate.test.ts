@@ -93,6 +93,13 @@ describe('validateScam', () => {
     expect(lk.every((i) => i.code === 'missing-translation' && i.path.endsWith('.si'))).toBe(true);
   });
 
+  it('names the country and its required languages in the hint', () => {
+    const g = genuine();
+    const issue = validateScam({ ...g, title: { en: 'Only English' } }).find((i) => i.path === 'title.si');
+    expect(issue?.code).toBe('missing-translation');
+    expect(issue?.message).toBe('Missing "si" translation. Scenarios for "lk" need: en, si.');
+  });
+
   it('checks translations of the optional context', () => {
     const g = genuine();
     expect(validateScam({ ...g, context: t('You ordered a parcel.') })).toEqual([]);
