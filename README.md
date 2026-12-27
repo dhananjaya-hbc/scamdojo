@@ -57,13 +57,15 @@ Each scenario is a small graph: **steps** hold the other side's messages and
 (`safe`, `risky`, `scammed`, or `overcautious` for genuine messages).
 Messages carry **red flags** (or **safe signs**) that the replay explains.
 The validator makes sure every step is reachable, every path ends, every text
-is translated, and every scam has a real public source.
+has the languages its country needs (English everywhere, plus Sinhala for Sri
+Lanka), and every scam has a real public source.
 
 ## Contributing
 
 The fastest way to help is to add a scam you have seen in your country.
 See [CONTRIBUTING.md](CONTRIBUTING.md) — "add a scam in 15 minutes" — and
 [GOOD_FIRST_ISSUES.md](GOOD_FIRST_ISSUES.md) for ready-to-pick tasks.
+Outside Sri Lanka, writing in English is enough.
 Sinhala speakers: please review [SINHALA_REVIEW.md](SINHALA_REVIEW.md).
 
 Please read our [Code of Conduct](CODE_OF_CONDUCT.md).

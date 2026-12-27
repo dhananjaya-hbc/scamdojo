@@ -26,8 +26,10 @@ Tagline: "Practise on fake scams. Spot the real ones."
 
 - Mobile first, keyboard accessible, respects `prefers-reduced-motion`.
 - No backend, login, analytics or tracking. Static build only.
-- English (default) and Sinhala. Structure i18n so Tamil can be added by adding
-  a locale code and strings — no code rewrites.
+- Scam files need English; Sri Lankan (`lk`) files also need Sinhala
+  (`requiredLocales` in `src/i18n/locales.ts`). The site's interface is in
+  English (default) and Sinhala. Structure i18n so Tamil can be added by
+  adding a locale code and strings — no code rewrites.
 - Keep game logic (`src/engine/`) free of React and DOM code. UI lives in
   `src/ui/`. Engine functions are pure and unit-tested.
 

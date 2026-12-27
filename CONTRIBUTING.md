@@ -70,9 +70,13 @@ Tips for a good scenario:
 
 ### 4. Translate (2 min, or ask for help)
 
-Every text has `"en"` and `"si"`. If you don't write Sinhala, put your best
-attempt or copy the English, and say so in your pull request. A Sinhala
-speaker will help.
+Every text needs English (`"en"`).
+
+- **Outside Sri Lanka, English is enough.** Delete the template's `"si"`
+  lines, or keep them if you can write Sinhala.
+- **Sri Lankan scenarios** (`scams/lk/`) also need Sinhala (`"si"`). If you
+  don't write Sinhala, put your best attempt or copy the English, and say so
+  in your pull request. A Sinhala speaker will help.
 
 ### 5. Check and send (1 min)
 
