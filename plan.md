@@ -89,7 +89,7 @@ Update `CONTRIBUTING.md`, `README.md`, `CLAUDE.md`, the pull request template
 and the validator's error hint, so all say that only English is required
 outside Sri Lanka.
 
-### [ ] 1.5 Group scenarios by country on the home page (issue #7)
+### [x] 1.5 Group scenarios by country on the home page (issue #7)
 Keep one list while there is only one country.
 
 ### [ ] 1.6 Add a baseline check
