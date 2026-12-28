@@ -159,3 +159,19 @@ export function scoreResults(results: Results, scamIds: readonly string[]): Scor
   const played = scamIds.filter((id) => results[id]);
   return { played: played.length, good: played.filter((id) => isGoodEnding(results[id])).length, total: scamIds.length };
 }
+
+export interface CountryGroup {
+  country: string;
+  scams: Scam[];
+}
+
+/** Group scams by country, keeping countries and scams in their original order. */
+export function groupByCountry(scams: readonly Scam[]): CountryGroup[] {
+  const groups = new Map<string, Scam[]>();
+  for (const scam of scams) {
+    const group = groups.get(scam.country);
+    if (group) group.push(scam);
+    else groups.set(scam.country, [scam]);
+  }
+  return [...groups].map(([country, list]) => ({ country, scams: list }));
+}

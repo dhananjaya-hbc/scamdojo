@@ -81,6 +81,28 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('si');
   });
 
+  it('groups scenarios under a heading per country', async () => {
+    const user = userEvent.setup();
+    const usScam: Scam = { ...scam, id: 'us-test', country: 'us', title: { en: 'US test scam' } };
+    renderWithI18n(<App scams={[scam, usScam]} />);
+
+    const lk = screen.getByRole('region', { name: 'Sri Lanka' });
+    const us = screen.getByRole('region', { name: 'United States' });
+    expect(within(lk).getByRole('heading', { level: 3, name: 'Sri Lanka' })).toBeInTheDocument();
+    expect(within(lk).getByRole('link', { name: /Test scam/ })).toBeInTheDocument();
+    expect(within(lk).queryByRole('link', { name: /US test scam/ })).not.toBeInTheDocument();
+    expect(within(us).getByRole('link', { name: /US test scam/ })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'සිංහල' }));
+    expect(screen.getByRole('heading', { level: 3, name: 'ශ්‍රී ලංකාව' })).toBeInTheDocument();
+  });
+
+  it('shows one list without country headings when there is one country', () => {
+    renderWithI18n(<App scams={[scam]} />);
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('list')).toHaveLength(1);
+  });
+
   it('does not mark text that is in the chosen language', async () => {
     window.location.hash = '#/play/fixture-ok';
     renderWithI18n(<App scams={[scam]} />, 'si');

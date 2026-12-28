@@ -31,3 +31,16 @@ export function requiredLocales(country: string): readonly Locale[] {
 export function isLocale(value: unknown): value is Locale {
   return LOCALES.some((l) => l.code === value);
 }
+
+/**
+ * A country's name in `locale`, from the browser's built-in list, e.g.
+ * "lk" → "Sri Lanka" / "ශ්‍රී ලංකාව". Unknown codes fall back to "LK".
+ */
+export function countryName(code: string, locale: Locale): string {
+  const region = code.toUpperCase();
+  try {
+    return new Intl.DisplayNames([locale, DEFAULT_LOCALE], { type: 'region', fallback: 'code' }).of(region) ?? region;
+  } catch {
+    return region;
+  }
+}

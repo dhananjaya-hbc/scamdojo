@@ -1,5 +1,6 @@
-import { isFullyTranslated, scoreResults, type Results } from '../engine/game';
+import { groupByCountry, isFullyTranslated, scoreResults, type Results } from '../engine/game';
 import type { Scam } from '../engine/types';
+import { countryName } from '../i18n/locales';
 import { format } from '../i18n/strings';
 import { Tx, useI18n } from './i18n';
 import { routeHref } from './useHashRoute';
@@ -10,6 +11,7 @@ export function Home({ scams, results }: { scams: Scam[]; results: Results }) {
   const { locale, t } = useI18n();
   const score = scoreResults(results, scams.map((s) => s.id));
   const next = scams.find((s) => !results[s.id]);
+  const groups = groupByCountry(scams);
 
   return (
     <div className="home">
@@ -37,24 +39,18 @@ export function Home({ scams, results }: { scams: Scam[]; results: Results }) {
 
       <section aria-labelledby="scenarios-title">
         <h2 id="scenarios-title">{t.scenarios}</h2>
-        <ul className="cards">
-          {scams.map((scam) => (
-            <li key={scam.id}>
-              <a className="card" href={routeHref({ name: 'play', id: scam.id })}>
-                <span className="card__channel">
-                  <span aria-hidden="true">{CHANNEL_ICON[scam.channel]} </span>
-                  {t.channel[scam.channel]}
-                </span>
-                <strong className="card__title"><Tx text={scam.title} /></strong>
-                <span className="card__summary"><Tx text={scam.summary} /></span>
-                {!isFullyTranslated(scam, locale) && <span className="card__lang">{t.englishOnly}</span>}
-                {results[scam.id] && (
-                  <span className={`card__result card__result--${results[scam.id]}`}>{t.ending[results[scam.id]]}</span>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {groups.length === 1 ? (
+          <ScamCards scams={scams} results={results} />
+        ) : (
+          groups.map((group) => (
+            <section key={group.country} aria-labelledby={`country-${group.country}`}>
+              <h3 id={`country-${group.country}`} className="country">
+                {countryName(group.country, locale)}
+              </h3>
+              <ScamCards scams={group.scams} results={results} />
+            </section>
+          ))
+        )}
       </section>
 
       <footer className="site-footer">
@@ -62,5 +58,29 @@ export function Home({ scams, results }: { scams: Scam[]; results: Results }) {
         <p>{t.licence}</p>
       </footer>
     </div>
+  );
+}
+
+function ScamCards({ scams, results }: { scams: Scam[]; results: Results }) {
+  const { locale, t } = useI18n();
+  return (
+    <ul className="cards">
+      {scams.map((scam) => (
+        <li key={scam.id}>
+          <a className="card" href={routeHref({ name: 'play', id: scam.id })}>
+            <span className="card__channel">
+              <span aria-hidden="true">{CHANNEL_ICON[scam.channel]} </span>
+              {t.channel[scam.channel]}
+            </span>
+            <strong className="card__title"><Tx text={scam.title} /></strong>
+            <span className="card__summary"><Tx text={scam.summary} /></span>
+            {!isFullyTranslated(scam, locale) && <span className="card__lang">{t.englishOnly}</span>}
+            {results[scam.id] && (
+              <span className={`card__result card__result--${results[scam.id]}`}>{t.ending[results[scam.id]]}</span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

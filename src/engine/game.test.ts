@@ -5,6 +5,7 @@ import {
   cluesSeen,
   currentReplies,
   enumeratePaths,
+  groupByCountry,
   isFullyTranslated,
   localize,
   localizeWithLang,
@@ -95,5 +96,26 @@ describe('English fallback', () => {
     const partial = structuredClone(scam);
     delete partial.steps[1].replies[0].text.si;
     expect(isFullyTranslated(partial, 'si')).toBe(false);
+  });
+});
+
+describe('groupByCountry', () => {
+  const make = (id: string, country: string) => ({ ...scam, id, country });
+
+  it('puts every scam in one group when there is one country', () => {
+    const scams = [make('a', 'lk'), make('b', 'lk')];
+    expect(groupByCountry(scams)).toEqual([{ country: 'lk', scams }]);
+  });
+
+  it('keeps countries in first-seen order and scams in their order', () => {
+    const [a, b, c, d] = [make('a', 'lk'), make('b', 'us'), make('c', 'lk'), make('d', 'us')];
+    expect(groupByCountry([a, b, c, d])).toEqual([
+      { country: 'lk', scams: [a, c] },
+      { country: 'us', scams: [b, d] },
+    ]);
+  });
+
+  it('returns no groups for no scams', () => {
+    expect(groupByCountry([])).toEqual([]);
   });
 });
