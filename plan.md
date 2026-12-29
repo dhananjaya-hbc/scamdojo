@@ -92,7 +92,7 @@ outside Sri Lanka.
 ### [x] 1.5 Group scenarios by country on the home page (issue #7)
 Keep one list while there is only one country.
 
-### [ ] 1.6 Add a baseline check
+### [x] 1.6 Add a baseline check
 Add `npm run baseline`: play every scenario with "always first", "always last"
 and seeded random players, and print the endings.
 
