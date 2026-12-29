@@ -1,0 +1,196 @@
+{
+  "id": "gb-hi-mum-new-number",
+  "country": "gb",
+  "category": "impersonation",
+  "channel": "chat",
+  "isScam": true,
+  "sources": [
+    {
+      "url": "https://www.which.co.uk/news/article/notorious-hi-mum-and-dad-scam-spreads-from-whatsapp-to-text-message-an7N34c0gVbP",
+      "title": "Notorious 'Hi Mum and Dad' scam spreads from WhatsApp to text message",
+      "publisher": "Which?",
+      "date": "2022-09-07"
+    }
+  ],
+  "title": { "en": "Hi Mum, new number" },
+  "summary": { "en": "A message from a number you don't know says it's your daughter." },
+  "sender": { "en": "07XXX XXXXXX" },
+  "context": { "en": "Your daughter Jess is away at university. You have her number saved in your phone." },
+  "start": "hello",
+  "steps": [
+    {
+      "id": "hello",
+      "messages": [
+        {
+          "text": { "en": "Hi Mum, it's me 😊 I dropped my phone and it's completely broken. This is my new number, you can delete the old one x" },
+          "clues": ["newNumber"]
+        },
+        { "text": { "en": "Are you free? I need a quick favour" } }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Who is this? Tell me your name." },
+          "next": "who",
+          "feedback": { "en": "Good question: your real daughter can answer it in a second." }
+        },
+        {
+          "text": { "en": "Oh no! Are you OK, love? What do you need?" },
+          "next": "favour"
+        },
+        {
+          "text": { "en": "I'll ring your old number to check it's you." },
+          "ending": "safe",
+          "feedback": { "en": "Jess answers her old number. Her phone was never broken." }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "messages": [
+        {
+          "text": { "en": "Mum!! 😂 It's your favourite child obviously. Can't call, the mic on this phone is broken too. Please, it's urgent" },
+          "clues": ["noName", "cantCall"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "That's not an answer. I'm ringing your old number." },
+          "ending": "safe",
+          "feedback": { "en": "Jess answers her old number. Whoever sent the message never said her name." }
+        },
+        {
+          "text": { "en": "Haha, OK. What's the favour?" },
+          "next": "favour"
+        }
+      ]
+    },
+    {
+      "id": "favour",
+      "messages": [
+        {
+          "text": { "en": "I've got a bill that has to be paid today and my banking app won't work on the new phone 😩 Can you pay it for me? It's £780. I'll pay you back tomorrow, promise x" },
+          "clues": ["urgentMoney"]
+        },
+        {
+          "text": { "en": "Name: K. Dalton, sort code XX-XX-XX, account XXXXXXXX. It's my friend's account, mine is locked for now" },
+          "clues": ["otherAccount"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Send me a voice note first so I know it's you." },
+          "next": "noVoice"
+        },
+        {
+          "text": { "en": "OK, sending it now." },
+          "next": "sent"
+        },
+        {
+          "text": { "en": "Whose account is that? I'm ringing your old number before I pay anything." },
+          "ending": "safe",
+          "feedback": { "en": "Jess answers her old number. She has never heard of K. Dalton." }
+        }
+      ]
+    },
+    {
+      "id": "noVoice",
+      "messages": [
+        {
+          "text": { "en": "I can't do voice notes, the mic is broken 😭 I'm setting up my chat app on this phone and it sent a 6-digit code to your number by mistake. Can you send it to me quick?" },
+          "clues": ["cantCall", "codeRequest"]
+        },
+        {
+          "text": { "en": "Then I can sort the bill. It has to be paid in the next hour or I get a late fee 😰" },
+          "clues": ["urgentMoney"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Here's the code." },
+          "ending": "risky",
+          "feedback": { "en": "That code was for your own chat account, not hers. Now they can log in as you." }
+        },
+        {
+          "text": { "en": "Alright, don't worry. I'll just pay the bill." },
+          "next": "sent"
+        },
+        {
+          "text": { "en": "No voice, no money. I'm ringing your old number." },
+          "ending": "safe",
+          "feedback": { "en": "Jess answers her old number. Her phone and her microphone work fine." }
+        }
+      ]
+    },
+    {
+      "id": "sent",
+      "messages": [
+        {
+          "text": { "en": "Thank you so much Mum!! ❤️ One more thing, I also have to pay £1,450 for my rent today. Can you cover that too? I'll pay it all back next week" },
+          "clues": ["moreMoney"]
+        }
+      ],
+      "replies": [
+        {
+          "text": { "en": "Something isn't right. I'm ringing your old number." },
+          "ending": "scammed",
+          "feedback": { "en": "Jess answers her old number. She never asked for money. Stopping now was the right choice, and calling your bank fast matters." }
+        },
+        {
+          "text": { "en": "OK, I'll send that too." },
+          "ending": "scammed",
+          "feedback": { "en": "Once a first payment goes through, the requests often keep coming." }
+        }
+      ]
+    }
+  ],
+  "redFlags": {
+    "newNumber": {
+      "title": { "en": "A new number with a story" },
+      "explanation": { "en": "A broken or lost phone explains why the number is new, but anyone can say they're your child. The number you already have is the one to trust." }
+    },
+    "noName": {
+      "title": { "en": "Dodges a simple question" },
+      "explanation": { "en": "Your daughter would just say her name. Joking around the question is a way to avoid guessing it wrong." }
+    },
+    "cantCall": {
+      "title": { "en": "Can't call, can't talk" },
+      "explanation": { "en": "A broken microphone means you can't hear their voice. A stranger can copy how your child writes, but not how they sound." }
+    },
+    "urgentMoney": {
+      "title": { "en": "Money needed today" },
+      "explanation": { "en": "A bill that must be paid within the hour leaves no time to check. Pressure is the point." }
+    },
+    "otherAccount": {
+      "title": { "en": "Someone else's account" },
+      "explanation": { "en": "The bank details don't belong to your child, and the excuse is that their own account is locked. Never pay a stranger's account because a message asks you to." }
+    },
+    "codeRequest": {
+      "title": { "en": "Asks for a code sent to you" },
+      "explanation": { "en": "A code sent to your phone is for your account. Whoever has it can take over your chat app and message your friends and family as you." }
+    },
+    "moreMoney": {
+      "title": { "en": "Asks for more" },
+      "explanation": { "en": "After one payment works, a second, bigger request follows." }
+    }
+  },
+  "endings": {
+    "safe": {
+      "title": { "en": "You checked first" },
+      "text": { "en": "You rang the number you already trust before doing anything. That one call is all it takes to beat this scam." }
+    },
+    "risky": {
+      "title": { "en": "Close call" },
+      "text": { "en": "You didn't send money, but the code lets them take over your chat account and message the people you know, pretending to be you. Follow your chat app's steps to get your account back and warn your contacts." }
+    },
+    "scammed": {
+      "title": { "en": "Scammed" },
+      "text": { "en": "The money went to a stranger, not your daughter. This scam works because it plays on love and worry. Call your bank straight away: the sooner you act, the better the chance of stopping the payment." }
+    }
+  },
+  "ifItHappened": [
+    { "en": "If you paid, call your bank straight away on the number on your card, and tell them it was a scam." },
+    { "en": "Report it. In England, Wales and Northern Ireland, use Report Fraud, the police's national fraud reporting service. In Scotland, call Police Scotland on 101." },
+    { "en": "Forward scam text messages to 7726 for free, then block the number. In a chat app, use its block and report option." },
+    { "en": "If you shared a code, follow your chat app's steps to recover your account, turn on two-step verification, and warn your contacts." }
+  ]
+}
