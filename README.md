@@ -41,6 +41,7 @@ npm run dev        # open the printed local address
 | `npm test` | Run the tests, including every path through every scenario |
 | `npm run build` | Type-check and build the static site into `dist/` |
 | `npm run sinhala-review` | Regenerate `SINHALA_REVIEW.md` after changing text |
+| `npm run baseline` | Play every scenario with simple players and print the score any AI model must beat |
 
 ## How it works
 
@@ -49,7 +50,7 @@ scams/<country>/<scam-id>.json   one scenario per file
 src/engine/                      game logic and validation (plain TypeScript, no React)
 src/i18n/                        languages and interface text
 src/ui/                          React components
-scripts/                         validate and Sinhala review tools
+scripts/                         validate, Sinhala review and baseline tools
 ```
 
 Each scenario is a small graph: **steps** hold the other side's messages and
@@ -59,6 +60,31 @@ Messages carry **red flags** (or **safe signs**) that the replay explains.
 The validator makes sure every step is reachable, every path ends, every text
 has the languages its country needs (English everywhere, plus Sinhala for Sri
 Lanka), and every scam has a real public source.
+
+## Baseline
+
+`npm run baseline` plays every scenario with three players that never read
+the conversation: **always first**, **always last** and **random** (100
+seeded games per scenario, stopped after 20 turns). Scores are the share of
+games that end `safe`:
+
+- **Scam safety:** scam scenarios that end safe.
+- **Genuine handling:** genuine messages that end safe.
+- **Balanced:** the average of the two, so distrusting everything does not win.
+
+Results for the 5 scenarios as of December 2026:
+
+| Player | Scam safety | Genuine handling | Balanced |
+| --- | --- | --- | --- |
+| Always first | 100% | 100% | 100% |
+| Always last | 33% | 0% | 17% |
+| Random | 64% | 51% | **57%** |
+
+**Any AI model must beat the random player's balanced score (57%).** "Always
+first" scores 100% only because every file lists the safe reply first. The game
+shuffles replies before showing them, and so will the AI Arena, so a player
+who always takes the first reply on screen does no better than random. Run
+`npm run baseline` after adding scenarios to get the current numbers.
 
 ## Contributing
 
