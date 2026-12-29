@@ -99,7 +99,7 @@ and seeded random players, and print the endings.
 **Done when:** the output lists each scenario, and the result is documented as
 the score that any AI model must beat.
 
-### [ ] 1.7 Add the first scenario from another country
+### [x] 1.7 Add the first scenario from another country
 A maintainer opens and reads each source before merging. Never invent one.
 
 ### [ ] 1.8 Review the Sinhala (issues #1 and #2)
