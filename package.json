@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc -b",
     "validate": "tsx scripts/validate.ts",
+    "baseline": "tsx scripts/baseline.ts",
     "sinhala-review": "tsx scripts/sinhala-review.ts"
   },
   "dependencies": {
