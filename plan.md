@@ -112,7 +112,7 @@ A fluent reader does this, not Claude. One file a day is enough.
 - [ ] 2.1 Play every scenario on a real phone in both languages. List bugs as issues.
 - [ ] 2.2 Update the scenario counts in `docs/launch/`, then publish the DEV post.
 - [ ] 2.3 Check a subreddit's self-promotion rules, then post there.
-- [ ] 2.4 Add a "Report a scam from your country" link on the home page that opens
+- [x] 2.4 Add a "Report a scam from your country" link on the home page that opens
       the new-scam issue form.
 - [ ] 2.5 Reply to every issue and pull request within two days. Keep at least
       five open `good first issue` tasks.
