@@ -103,6 +103,23 @@ describe('App', () => {
     expect(screen.getAllByRole('list')).toHaveLength(1);
   });
 
+  it('links to the new-scam issue form from the home page', async () => {
+    const user = userEvent.setup();
+    renderWithI18n(<App scams={[scam]} />);
+
+    const report = screen.getByRole('region', { name: 'Seen a scam we don’t have?' });
+    const link = within(report).getByRole('link', { name: 'Report a scam from your country (opens in a new tab)' });
+    expect(link).toHaveAttribute('href', 'https://github.com/dhananjaya-hbc/scamdojo/issues/new?template=new-scam.yml');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+
+    await user.click(screen.getByRole('button', { name: 'සිංහල' }));
+    expect(screen.getByRole('link', { name: 'ඔබේ රටේ වංචාවක් වාර්තා කරන්න (නව ටැබයක විවෘත වේ)' })).toHaveAttribute(
+      'href',
+      'https://github.com/dhananjaya-hbc/scamdojo/issues/new?template=new-scam.yml',
+    );
+  });
+
   it('does not mark text that is in the chosen language', async () => {
     window.location.hash = '#/play/fixture-ok';
     renderWithI18n(<App scams={[scam]} />, 'si');

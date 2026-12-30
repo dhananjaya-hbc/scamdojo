@@ -3,6 +3,7 @@ import type { Scam } from '../engine/types';
 import { countryName } from '../i18n/locales';
 import { format } from '../i18n/strings';
 import { Tx, useI18n } from './i18n';
+import { NEW_SCAM_ISSUE_URL } from './links';
 import { routeHref } from './useHashRoute';
 
 const CHANNEL_ICON: Record<Scam['channel'], string> = { sms: '✉️', chat: '💬', call: '📞' };
@@ -51,6 +52,15 @@ export function Home({ scams, results }: { scams: Scam[]; results: Results }) {
             </section>
           ))
         )}
+      </section>
+
+      <section className="report" aria-labelledby="report-title">
+        <h2 id="report-title">{t.reportTitle}</h2>
+        <p>{t.reportIntro}</p>
+        <a className="btn" href={NEW_SCAM_ISSUE_URL} target="_blank" rel="noopener noreferrer">
+          {t.reportLink}{' '}
+          <span className="visually-hidden">{t.opensInNewTab}</span>
+        </a>
       </section>
 
       <footer className="site-footer">

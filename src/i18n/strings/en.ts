@@ -44,6 +44,10 @@ export const en = {
   scenarios: 'Scenarios',
   seeScore: 'See your score',
   nextScenario: 'Next scenario',
+  reportTitle: 'Seen a scam we don’t have?',
+  reportIntro:
+    'Tell us how it works and we may turn it into a scenario. The form is on GitHub and needs a free account. Please don’t include real names, phone numbers or links.',
+  reportLink: 'Report a scam from your country',
   privacy: 'Everything stays on your device. No accounts, no tracking, and the game never asks for your personal details.',
   licence: 'Open source. Code: MIT licence. Scam content: CC BY 4.0.',
   scoreTitle: 'Your score',

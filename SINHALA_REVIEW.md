@@ -55,6 +55,9 @@ File: `src/i18n/strings/si.ts`
 | `scenarios` | Scenarios | අවස්ථා |
 | `seeScore` | See your score | ඔබේ ලකුණු බලන්න |
 | `nextScenario` | Next scenario | ඊළඟ අවස්ථාව |
+| `reportTitle` | Seen a scam we don’t have? | අප සතුව නැති වංචාවක් ඔබ දැක තිබේද? |
+| `reportIntro` | Tell us how it works and we may turn it into a scenario. The form is on GitHub and needs a free account. Please don’t include real names, phone numbers or links. | එය ක්‍රියා කරන ආකාරය අපට කියන්න, අපි එය අවස්ථාවක් බවට පත් කරන්න පුළුවන්. පෝරමය GitHub හි ඇති අතර නොමිලේ ලබා ගත හැකි ගිණුමක් අවශ්‍යයි. කරුණාකර සැබෑ නම්, දුරකථන අංක හෝ සබැඳි ඇතුළත් නොකරන්න. |
+| `reportLink` | Report a scam from your country | ඔබේ රටේ වංචාවක් වාර්තා කරන්න |
 | `privacy` | Everything stays on your device. No accounts, no tracking, and the game never asks for your personal details. | සියල්ල ඔබේ උපාංගයේම පවතී. ගිණුම් නැත, ලුහුබැඳීම් නැත, ක්‍රීඩාව කිසිවිටෙක ඔබේ පුද්ගලික විස්තර ඉල්ලන්නේ නැත. |
 | `licence` | Open source. Code: MIT licence. Scam content: CC BY 4.0. | විවෘත මූලාශ්‍ර. කේතය: MIT බලපත්‍රය. වංචා අන්තර්ගතය: CC BY 4.0. |
 | `scoreTitle` | Your score | ඔබේ ලකුණු |
