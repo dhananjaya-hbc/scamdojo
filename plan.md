@@ -133,7 +133,7 @@ scripts/arena/
 arena/results/<model>.json    saved results, reviewed like code
 ```
 
-### [ ] 3.1 Build the prompt
+### [x] 3.1 Build the prompt
 - The model sees only what a person sees: sender, channel, context, the
   conversation so far and the replies.
 - **Never include** scenario ids, step ids, clue ids, `isScam`, sources or
